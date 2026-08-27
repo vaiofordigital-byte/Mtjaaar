@@ -1,0 +1,181 @@
+.woocommerce-cart .evelia-main,
+.woocommerce-checkout .evelia-main,
+.woocommerce-account .evelia-main {
+	width: min(100% - 1.5rem, 980px);
+	margin-inline: auto;
+	padding-block: 2rem 4rem;
+}
+
+.woocommerce-cart-form,
+.cart-collaterals,
+.woocommerce-checkout,
+.woocommerce-MyAccount-navigation,
+.woocommerce-MyAccount-content {
+	background: var(--evelia-porcelain);
+	border: 1px solid var(--evelia-line);
+	padding: 1.25rem;
+}
+
+.woocommerce-cart table.cart th,
+.woocommerce-cart table.cart td {
+	border-color: var(--evelia-line);
+}
+
+.woocommerce .coupon input.input-text,
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select,
+.select2-container .select2-selection--single {
+	border: 1px solid var(--evelia-line) !important;
+	background: var(--evelia-white) !important;
+	min-height: 2.6rem;
+	font: inherit;
+	border-radius: var(--evelia-radius) !important;
+}
+
+.woocommerce #payment {
+	background: transparent;
+	border-radius: 0;
+}
+
+.woocommerce #payment .payment_methods {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.woocommerce #payment .payment_methods > li {
+	border: 1px solid var(--evelia-line) !important;
+	background: var(--evelia-pearl);
+	margin: 0 0 0.65rem;
+	padding: 0.85rem 1rem;
+	min-height: 3.6rem;
+	border-radius: var(--evelia-radius);
+}
+
+.woocommerce #payment .payment_methods > li.wc_payment_method {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.woocommerce #payment .payment_methods li.wc_payment_method > label {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	width: 100%;
+	margin: 0;
+}
+
+.woocommerce #payment .payment_methods li input[type="radio"] {
+	margin-inline-end: 0.5rem;
+	accent-color: var(--evelia-ink);
+}
+
+.woocommerce #payment .payment_methods li.wc_payment_method.payment_method_selected,
+.woocommerce #payment .payment_methods > li:has(input:checked) {
+	border-color: var(--evelia-ink) !important;
+	background: var(--evelia-porcelain);
+}
+
+.woocommerce #payment .payment_box {
+	width: 100%;
+	background: transparent !important;
+	padding-inline-start: 1.6rem;
+}
+
+.woocommerce #payment img {
+	height: 22px;
+	width: auto;
+	max-height: 22px;
+}
+
+.woocommerce #place_order,
+.woocommerce .checkout-button,
+.woocommerce button.button.alt,
+.woocommerce a.button.alt,
+.woocommerce button.button {
+	background: var(--evelia-ink) !important;
+	color: var(--evelia-porcelain) !important;
+	border: 0 !important;
+	border-radius: var(--evelia-radius) !important;
+	font: inherit !important;
+	font-weight: 500 !important;
+}
+
+.woocommerce .checkout-button:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce #place_order:hover {
+	background: var(--evelia-mulberry) !important;
+}
+
+.evelia-checkout-wrap #order_review_heading,
+.evelia-checkout-wrap .woocommerce-billing-fields h3,
+.evelia-checkout-wrap .woocommerce-shipping-fields h3,
+.evelia-checkout-wrap .woocommerce-additional-fields h3 {
+	font-size: 1.15rem;
+}
+
+.evelia-checkout-compact .evelia-footer__grid {
+	grid-template-columns: 1fr;
+}
+
+.evelia-ship-progress {
+	font-size: 0.9rem;
+	color: var(--evelia-muted);
+	margin-top: 0.75rem;
+}
+
+.evelia-ship-progress--met {
+	color: var(--evelia-ok);
+}
+
+.evelia-thankyou {
+	max-width: 42rem;
+	margin: 2rem auto 4rem;
+	padding: 0 1.25rem;
+}
+
+.evelia-thankyou__meta {
+	list-style: none;
+	padding: 1rem 0;
+	border-block: 1px solid var(--evelia-line);
+}
+
+.woocommerce-MyAccount-navigation ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.woocommerce-MyAccount-navigation a {
+	text-decoration: none;
+	display: block;
+	padding: 0.45rem 0;
+	color: var(--evelia-muted);
+}
+
+.woocommerce-MyAccount-navigation .is-active a {
+	color: var(--evelia-ink);
+	font-weight: 600;
+}
+
+@media (min-width: 900px) {
+	.woocommerce-account .evelia-main {
+		display: grid;
+		grid-template-columns: 0.32fr 0.68fr;
+		gap: 1.25rem;
+		align-items: start;
+	}
+	form.woocommerce-checkout {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: 1.5rem;
+		align-items: start;
+	}
+}
+
+.widget_shopping_cart_content .buttons a {
+	display: inline-flex;
+	margin-top: 0.5rem;
+}

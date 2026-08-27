@@ -1,0 +1,488 @@
+.evelia-hero {
+	display: grid;
+	grid-template-columns: 1fr;
+	background: var(--evelia-porcelain);
+}
+
+.evelia-hero__media {
+	position: relative;
+	background:
+		radial-gradient(120% 80% at 70% 20%, rgb(240 234 246 / 0.9) 0%, rgb(255 253 254 / 0.2) 55%, transparent 80%),
+		radial-gradient(90% 70% at 20% 90%, rgb(248 234 241 / 0.55) 0%, transparent 60%),
+		var(--evelia-pearl);
+	min-height: 320px;
+	overflow: hidden;
+}
+
+.evelia-hero__glow {
+	position: absolute;
+	inset: 12% 18% auto 18%;
+	height: 55%;
+	background: radial-gradient(ellipse at center, rgb(255 255 255 / 0.7), transparent 70%);
+	pointer-events: none;
+	z-index: 0;
+}
+
+.evelia-hero__media img {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	max-height: 78vh;
+	object-fit: contain;
+	object-position: center;
+	padding: 1.25rem;
+	filter: drop-shadow(0 18px 28px rgb(94 63 88 / 0.08));
+}
+
+.evelia-hero__copy {
+	padding: 2rem 1.25rem 2.5rem;
+}
+
+.evelia-hero__sub {
+	color: var(--evelia-muted);
+	max-width: 36rem;
+}
+
+.evelia-hero__price {
+	margin: 1.1rem 0 1.4rem;
+	font-size: 1.2rem;
+}
+
+.evelia-trust {
+	border-block: 1px solid var(--evelia-line);
+	background: var(--evelia-porcelain);
+}
+
+.evelia-trust__list {
+	width: min(100% - 1.5rem, var(--evelia-max));
+	margin: 0 auto;
+	padding: 1.25rem 0;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1rem;
+	list-style: none;
+}
+
+.evelia-trust__list strong {
+	display: block;
+	font-weight: 600;
+}
+
+.evelia-trust__list span {
+	color: var(--evelia-soft);
+	font-size: 0.85rem;
+}
+
+.evelia-featured {
+	display: grid;
+	gap: 2rem;
+	padding: 3rem 1.25rem;
+	width: min(100%, var(--evelia-max));
+	margin-inline: auto;
+	background: var(--evelia-porcelain);
+}
+
+.evelia-featured__stage {
+	background:
+		radial-gradient(80% 70% at 50% 40%, rgb(240 234 246 / 0.65), var(--evelia-pearl) 70%);
+}
+
+.evelia-thumbs {
+	display: flex;
+	gap: 0.5rem;
+	list-style: none;
+	padding: 0.75rem 0 0;
+	margin: 0;
+	overflow-x: auto;
+}
+
+.evelia-thumb {
+	border: 1px solid transparent;
+	padding: 0;
+	background: var(--evelia-pearl);
+	cursor: pointer;
+	width: 4.2rem;
+}
+
+.evelia-thumb.is-active {
+	border-color: var(--evelia-ink);
+}
+
+.evelia-featured__excerpt {
+	color: var(--evelia-muted);
+}
+
+.evelia-meta-line {
+	color: var(--evelia-soft);
+	font-size: 0.92rem;
+}
+
+.evelia-purchase .quantity {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid var(--evelia-line);
+	margin-inline-end: 0.6rem;
+	margin-bottom: 0.75rem;
+}
+
+.evelia-purchase .qty {
+	width: 3.2rem;
+	border: 0;
+	text-align: center;
+	background: transparent;
+	font: inherit;
+	padding: 0.55rem 0;
+}
+
+.evelia-qty-btn {
+	width: 2.2rem;
+	height: 2.4rem;
+	border: 0;
+	background: transparent;
+	color: var(--evelia-ink);
+	cursor: pointer;
+	font: inherit;
+}
+
+.evelia-purchase .cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.evelia-purchase .single_add_to_cart_button {
+	background: transparent;
+	color: var(--evelia-ink);
+	border: 1px solid var(--evelia-ink);
+	font: inherit;
+	padding: 0.7rem 1.2rem;
+	cursor: pointer;
+	border-radius: var(--evelia-radius);
+}
+
+.evelia-reassurance {
+	margin-top: 1.25rem;
+	padding: 0;
+	list-style: none;
+	color: var(--evelia-muted);
+	font-size: 0.92rem;
+}
+
+.evelia-reassurance li {
+	padding-block: 0.25rem;
+	padding-inline-start: 0.9rem;
+	position: relative;
+}
+
+.evelia-reassurance li::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 0.7rem;
+	width: 5px;
+	height: 5px;
+	background: var(--evelia-orchid);
+	border-radius: 50%;
+}
+
+.evelia-why,
+.evelia-benefits,
+.evelia-formula,
+.evelia-howto,
+.evelia-faq,
+.evelia-reviews,
+.evelia-commerce-trust,
+.evelia-final-cta {
+	padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.evelia-why {
+	background: var(--evelia-pearl);
+}
+
+.evelia-why__grid {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: 1fr;
+	margin-top: 2rem;
+}
+
+.evelia-why__card {
+	padding: 1.4rem 0;
+	border-block-start: 1px solid var(--evelia-line);
+	background: transparent;
+}
+
+.evelia-benefits {
+	background: var(--evelia-porcelain);
+}
+
+.evelia-benefits__list {
+	list-style: none;
+	padding: 0;
+	margin: 2rem 0 0;
+}
+
+.evelia-benefits__list li {
+	display: grid;
+	grid-template-columns: 3.2rem 1fr;
+	gap: 1rem;
+	padding-block: 1.1rem;
+	border-block-end: 1px solid var(--evelia-line);
+}
+
+.evelia-num {
+	color: var(--evelia-mulberry);
+	font-weight: 500;
+}
+
+.evelia-story {
+	display: grid;
+	background: var(--evelia-porcelain);
+}
+
+.evelia-story__media {
+	background: var(--evelia-mist);
+}
+
+.evelia-story__copy,
+.evelia-howto__box,
+.evelia-formula__card {
+	padding: 2rem 1.25rem;
+}
+
+.evelia-formula {
+	background: var(--evelia-porcelain);
+}
+
+.evelia-formula__card {
+	background: var(--evelia-pearl);
+	border: 1px solid var(--evelia-line);
+	max-width: 40rem;
+}
+
+.evelia-formula__star {
+	font-size: 1.6rem;
+	font-weight: 600;
+	margin: 0 0 0.5rem;
+}
+
+.evelia-formula-marquee {
+	background: var(--evelia-pearl);
+	border-block: 1px solid var(--evelia-line);
+	overflow: hidden;
+	padding-block: 1.15rem;
+}
+
+.evelia-formula-marquee__viewport {
+	width: 100%;
+	overflow: hidden;
+}
+
+.evelia-formula-marquee__track {
+	display: flex;
+	width: max-content;
+	animation: evelia-marquee var(--evelia-formula-marquee-duration, 36s) linear infinite;
+}
+
+html[dir="rtl"] .evelia-formula-marquee__track {
+	animation-name: evelia-marquee-rtl;
+}
+
+.evelia-formula-marquee__group {
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+}
+
+.evelia-formula-marquee__item {
+	padding-inline: 1.6rem;
+	font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	font-weight: 500;
+	color: var(--evelia-ink);
+}
+
+.evelia-formula-marquee__sep {
+	padding-inline: 0.35rem;
+	color: var(--evelia-orchid);
+	font-size: 0.85rem;
+}
+
+.evelia-howto {
+	background: var(--evelia-porcelain);
+}
+
+.evelia-howto__box {
+	max-width: 40rem;
+}
+
+.evelia-faq {
+	background: var(--evelia-porcelain);
+}
+
+.evelia-accordion__item {
+	border-block-end: 1px solid var(--evelia-line);
+	padding-block: 0.9rem;
+}
+
+.evelia-accordion summary {
+	cursor: pointer;
+	font-weight: 600;
+	list-style: none;
+}
+
+.evelia-accordion summary::-webkit-details-marker {
+	display: none;
+}
+
+.evelia-accordion__body {
+	color: var(--evelia-muted);
+	padding-top: 0.6rem;
+}
+
+.evelia-faq__cta {
+	margin-top: 2rem;
+	padding-top: 1.5rem;
+	border-block-start: 1px solid var(--evelia-line);
+}
+
+.evelia-faq-group {
+	margin-bottom: 2.5rem;
+}
+
+.evelia-reviews {
+	background: var(--evelia-pearl);
+}
+
+.evelia-reviews__empty,
+.evelia-reviews__summary {
+	color: var(--evelia-muted);
+}
+
+.evelia-reviews__list {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: 1rem;
+}
+
+.evelia-review {
+	border: 1px solid var(--evelia-line);
+	padding: 1.1rem 1.2rem;
+	background: var(--evelia-porcelain);
+}
+
+.evelia-review__author {
+	margin: 0;
+	font-weight: 600;
+}
+
+.evelia-review__stars {
+	color: var(--evelia-mulberry);
+	margin: 0.2rem 0;
+}
+
+.evelia-commerce-trust {
+	background: var(--evelia-porcelain);
+}
+
+.evelia-commerce-trust__grid {
+	display: grid;
+	gap: 1.75rem;
+	margin-top: 1.5rem;
+}
+
+.evelia-commerce-trust__grid article {
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.evelia-commerce-trust__meta {
+	color: var(--evelia-muted);
+	font-size: 0.9rem;
+}
+
+.evelia-final-cta {
+	text-align: center;
+	background: var(--evelia-ink);
+	color: var(--evelia-porcelain);
+}
+
+.evelia-final-cta h2,
+.evelia-final-cta .evelia-final-cta__price {
+	color: var(--evelia-porcelain);
+}
+
+.evelia-final-cta p {
+	color: var(--evelia-orchid);
+	max-width: 36rem;
+	margin-inline: auto;
+}
+
+.evelia-final-cta .evelia-btn--primary {
+	background: var(--evelia-porcelain);
+	color: var(--evelia-ink);
+	border-color: var(--evelia-porcelain);
+}
+
+.evelia-final-cta .evelia-btn--primary:hover {
+	background: var(--evelia-mist);
+}
+
+.evelia-oos {
+	color: var(--evelia-danger);
+	font-weight: 600;
+}
+
+@media (min-width: 900px) {
+	.evelia-hero {
+		grid-template-columns: 1.05fr 0.95fr;
+		min-height: 78vh;
+		align-items: stretch;
+	}
+	.evelia-hero__copy {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding-inline: 4rem;
+	}
+	.evelia-trust__list {
+		grid-template-columns: repeat(5, 1fr);
+		text-align: center;
+	}
+	.evelia-featured {
+		grid-template-columns: 1.05fr 0.95fr;
+		align-items: start;
+		padding-block: 5rem;
+	}
+	.evelia-why__grid {
+		grid-template-columns: 1fr 1fr;
+	}
+	.evelia-story {
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+	}
+	.evelia-story__copy {
+		padding: 4rem;
+	}
+	.evelia-commerce-trust__grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+@media (max-width: 767px) {
+	body.has-evelia-whatsapp .evelia-hero__copy,
+	body.has-evelia-whatsapp .evelia-featured__info,
+	body.has-evelia-whatsapp .evelia-single-product__summary {
+		padding-inline-start: 2.85rem;
+	}
+	.evelia-formula-marquee__item {
+		letter-spacing: 0.1em;
+		font-size: 0.92rem;
+	}
+}
