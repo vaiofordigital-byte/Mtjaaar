@@ -2,6 +2,16 @@
 	margin-bottom: 1.5rem;
 }
 
+.evelia-page-prose {
+	max-width: 40rem;
+	margin-bottom: 2.5rem;
+}
+
+.evelia-faq-group h2 {
+	font-size: 1.15rem;
+	margin-bottom: 0.4rem;
+}
+
 .evelia-contact__grid {
 	display: grid;
 	gap: 2rem;

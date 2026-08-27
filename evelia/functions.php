@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EVELIA_VERSION', '2.0.0' );
+define( 'EVELIA_VERSION', '2.1.0' );
 define( 'EVELIA_DIR', get_template_directory() );
 define( 'EVELIA_URI', get_template_directory_uri() );
 define( 'EVELIA_SBC_TOKEN', 'aHdyekV3ZTRtbW9TNHBsbEtkeDRpQT09' );
@@ -15,6 +15,7 @@ define( 'EVELIA_SBC_SCRIPT', 'https://eauthenticate.saudibusiness.gov.sa/EAuthSe
 
 $evelia_includes = array(
 	'/inc/helpers.php',
+	'/inc/storefront.php',
 	'/inc/setup.php',
 	'/inc/enqueue.php',
 	'/inc/settings.php',

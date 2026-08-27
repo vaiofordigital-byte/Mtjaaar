@@ -1,6 +1,6 @@
 <?php
 /**
- * Hero.
+ * Hero — luminous beauty campaign. Product photography is the hero.
  *
  * @package Evelia
  */
@@ -14,10 +14,11 @@ $product = evelia_get_primary_product();
 ?>
 <section class="evelia-hero" id="hero">
 	<div class="evelia-hero__media">
+		<div class="evelia-hero__glow" aria-hidden="true"></div>
 		<?php evelia_the_hero_image( $product ); ?>
 	</div>
 	<div class="evelia-hero__copy">
-		<p class="evelia-kicker"><?php echo esc_html( evelia_get_option( 'hero_kicker' ) ); ?></p>
+		<p class="evelia-kicker evelia-kicker--latin"><?php echo esc_html( evelia_get_option( 'hero_kicker' ) ); ?></p>
 		<h1 class="evelia-hero__title"><?php echo esc_html( evelia_get_option( 'hero_headline' ) ); ?></h1>
 		<p class="evelia-hero__sub"><?php echo esc_html( evelia_get_option( 'hero_subheadline' ) ); ?></p>
 		<?php if ( $product ) : ?>

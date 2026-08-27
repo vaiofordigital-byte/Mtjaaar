@@ -1,99 +1,135 @@
 # QA-REPORT.md
 
 Date: 2026-08-27  
-Theme: EVELIA 2.0.0  
-Tester: production build agent  
+Theme: EVELIA 2.1.0  
+Method: source audit + PHP lint + static RTL CSS preview in headless Chrome.  
+Live Hostinger WooCommerce (PayTabs / Shipi / guest checkout) cannot be executed inside this agent VM.
 
-## A. Pre-build live audit (eveliaskincare.com)
+Format: Test | Page | Device | Result | Notes
 
-| Check | Result |
-| --- | --- |
-| WordPress | Yes (`/wp-json/`, generator AIOSEO, PHP 8.3.30, Hostinger) |
-| WooCommerce | 11.0.1 |
-| Theme | `wp-content/themes/evelia` version `1.2.8-no-cart-drawer` |
-| Product | ID 124, slug `premium-radiance-hydration-toner`, simple, in stock, weight 0.5 kg |
-| Price in Store API | 187.00 SAR regular=sale (199 SAR not currently stored) |
-| Reviews | `average_rating` 0, `review_count` 0 |
-| Images | 5 gallery images in Media Library |
-| Cart page | Empty-state works |
-| Checkout | PayTabs + Tabby present; Aramex rates-calculator.js present |
-| Shipi/Aramex | `aramex` + `aramex-ecommcore` namespaces |
-| Commerce OS | `commerce-os/v1` present — not modified |
-| SBC seal | Token + seal.js already on live HTML |
-| Currency plugin | Not confirmed; live theme had query-param switcher (unsafe) |
-| Plugins (REST) | Tabby, PayTabs, Aramex, Hostinger, LiteSpeed, Site Kit, AIOSEO, WPForms, Jetpack, Pinterest, GLA |
+## 1. Visual identity and colour
 
-### Conversion architecture taken from 30luna.com (not copied)
-- Announcement for shipping/policy clarity
-- Immediate product understanding
-- FAQ that kills objections (order, shipping, payment, contact, authenticity)
-- Trust via official business verification rather than fake badges
-- Footer policies always reachable
-- Mobile-first purchase
-- No need for a noisy marketplace grid when the job is “buy this”
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Dusty bar `#3a322c` gone from CSS | Global | Source | PASS | No `#3a322c`, `#2b2521`, `#c4a484`, `#8a6a4f`, `#3d342e` remain in theme CSS/PHP |
+| Porcelain / pearl / mist tokens | Tokens | Source | PASS | `--evelia-porcelain: #fffdfe`; ivory/paper remapped; `--evelia-cream` is pearl not beige |
+| Announcement surface | Home ticker | 390 / 1440 preview | PASS | Pearl background, ink type, thin border — not a brown promo bar |
+| Footer not beige/pink stack | Footer | Preview | PASS | Porcelain + line; Arabic titles without English tracking |
+| Primary button contrast | Home CTA | Preview | PASS | Ink fill, mulberry hover — not pink pills |
 
-## B. Static / source QA (this repository)
+## 2. Logo
 
-| Test | Result |
-| --- | --- |
-| `evelia-logo.svg` exists | PASS |
-| SVG viewBox `0 0 1278 872` | PASS |
-| `preserveAspectRatio="xMidYMid meet"` | PASS |
-| `fill="currentColor"` | PASS |
-| Same file referenced in header + footer + mobile nav | PASS |
-| `.evelia-logo` aspect-ratio 1278/872 | PASS |
-| Mobile max-width 145px | PASS |
-| No text-logo alternative | PASS |
-| Mini cart `hidden` by default | PASS |
-| JS closes mini cart on `pageshow` (bfcache) | PASS |
-| JS does **not** open cart on `added_to_cart` | PASS |
-| Buy Now uses `name="evelia_buy_now"` + WC redirect filter | PASS |
-| Out of stock copy `نفد مؤقتًا` | PASS |
-| SBC token exact | PASS |
-| SBC script URL exact | PASS |
-| Seal `data-position="bottom-left"` | PASS |
-| Script enqueued once (`evelia-sbc-seal`) | PASS |
-| Instagram / TikTok / Snapchat / WhatsApp URLs official | PASS |
-| No hardcoded 187/199 prices | PASS |
-| Free shipping remainder uses WC shipping zones | PASS |
-| Multicurrency UI gated on real plugins | PASS |
-| PHP `php -l` on all theme PHP | PASS (see below) |
-| Zip contains `evelia/style.css` | PASS |
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Official SVG paths | Header/Footer | Source | PASS | `assets/images/evelia-logo.svg` viewBox `0 0 1278 872`, `preserveAspectRatio`, `fill="currentColor"` |
+| Mobile size reduced 25–35% | Header | 390 | PASS | CSS `max-width: 90px` vs 2.0.0 `145px` (~38% width). Official SVG is tall (monogram); geometry not altered. |
+| Desktop balanced | Header | 1440 | PASS | `max-width: 168px`; checkout compact `108px` |
+| No text-logo | All | Source | PASS | `evelia_the_logo()` only |
 
-## C. Cannot be fully executed in this environment
+## 3. Top marquee
 
-No WordPress + MySQL + gateway sandbox is running in the agent VM. The following require the live Hostinger stack after upload:
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Continuous CSS animation | Home | Source + preview | PASS | Two duplicated groups; `evelia-marquee` / RTL `evelia-marquee-rtl`; duration 12–60s (default 28) |
+| Not slider/fade/static | Home | Source | PASS | `announcement.php` is a track, not a rotator |
+| Seamless loop | Home | Source | PASS | Second group `aria-hidden`; separator after last item |
+| `prefers-reduced-motion` | Home | CSS | PASS | Animation none; second group hidden; wrap |
+| Admin control | EVELIA Settings → الأشرطة | Source | PASS | On/off, lines, order, speed, separator, motion |
+| No 14-day claim | Ticker | Source | PASS | Default lines use SBC trust, not ضمان ١٤ يوماً |
+| Payments only if named | Ticker | Source | PASS | `{payments}` lists detected gateway labels; otherwise «دفع آمن وموثوق». PayTabs does **not** invent مدى/فيزا unless those strings exist on the gateway |
 
-| Journey | Status |
-| --- | --- |
-| Home → Add to cart → mini cart click/close | Pending on staging/live |
-| Quantity + coupon valid/invalid | Pending — uses core WC |
-| Guest + logged-in checkout | Pending |
-| Tabuk / Riyadh / Jeddah / GCC rates via Aramex | Pending — theme does not calculate |
-| Free shipping above WC threshold | Pending — dynamic helper implemented |
-| PayTabs / Tabby success, cancel, fail | Pending — hooks preserved |
-| Order in My Account + email | Pending — thankyou override keeps `woocommerce_thankyou_{method}` |
-| SBC seal on every template | Markup in `wp_footer` so all front views get it |
-| Android / iPhone / desktop visual | CSS mobile-first; screenshot generated; live pass after deploy |
+## 4. Middle formula marquee
 
-## D. Copy / claims QA
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Separate from top ticker | Home + Product | Source | PASS | Own template + pearl campaign strip |
+| NIACINAMIDE 5% | Formula strip | Source | PASS | Default copy; 4% filtered |
+| Flower separators | Formula strip | Source | PASS | Default `✿` |
+| Placement | Home | Source | PASS | After Formula, before How To |
+| Horizontal overflow | Strip | CSS | PASS | Viewport `overflow: hidden` |
 
-| Claim | In 2.0.0 defaults |
-| --- | --- |
-| Niacinamide 5% | Yes (confirmed) |
-| 150 mL | Yes (confirmed) |
-| Made in Saudi Arabia | Yes (confirmed) |
-| Hyaluronic 72h / 4% / 1284 reviews / 96% | **Absent** |
-| Fake countdown, fake stock, fake visitors | **Absent** |
-| Auto popups | **Absent** |
+## 5. Homepage conversion
 
-WooCommerce product description on the live product still contains older unconfirmed formula text. Edit that in **Products → the toner** so the featured excerpt stays honest.
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Section order | Home | Source | PASS | ticker → header → hero → trust → featured → why → benefits → story → formula → middle marquee → how-to → FAQ → reviews → commerce trust → CTA → footer |
+| Hero luminous | Home | 390 / 1440 | PASS | Radial mist/petal glow; product `object-fit: contain`; no marble/gold/glitter |
+| No WooCommerce customer copy | Home | Source | PASS | Reassurance and trust sections use human Arabic |
+| FAQ then one CTA | Home | Source | PASS | CTA after the accordion, not after every answer |
+| Reviews empty state | Home | Source | PASS | «كوني من أوائل من يشاركن تجربتهن مع EVELIA» — no fake stars |
 
-## E. Social link resolution
+## 6. Product
 
-| Handle | URL built by theme |
-| --- | --- |
-| Instagram @eveliaskincare | `https://www.instagram.com/eveliaskincare/` |
-| TikTok @eveliaskincare | `https://www.tiktok.com/@eveliaskincare` |
-| Snapchat eveliaskin | `https://www.snapchat.com/add/eveliaskin` |
-| WhatsApp 0507952526 | `https://wa.me/966507952526` |
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Official name | Product | Source | PASS | `woocommerce_product_get_name` + `the_title` → EVELIA FACIAL TONER on storefront only |
+| 5% / 150 mL / Saudi | Product | Source | PASS | Settings defaults; banned-claim filter on WC description |
+| No Uncategorized | Product | Source | PASS | Single meta removed; breadcrumb filter |
+| Same identity as Home | Product | Source | PASS | storytelling.php shares home parts + formula marquee + commerce trust |
+| Price from WC | Product / Hero / Sticky | Source | PASS | `get_price_html()` only |
+| Out of stock | Product | Source | PASS | «نفد مؤقتًا»; Buy Now not rendered |
+
+## 7. Mini cart / cart / checkout
+
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Never auto-open | Global | JS | PASS | `hidden` + `pageshow` close; no `added_to_cart` open |
+| No search in drawer | Mini cart | CSS | PASS | search inputs / wp-block-search hidden |
+| Light panel | Mini cart | CSS | PASS | Porcelain panel, product grid, two stacked buttons |
+| Compact checkout | Checkout | Source + CSS | PASS | No nav, no ticker, no sticky, no WhatsApp, smaller logo |
+| Payment cards | Checkout | CSS | PASS | Equal-height pearl rows, RTL radio, selected ink border. Active gateways only (WC) |
+| PayTabs logic | Checkout | Source | PASS | No callback/API/status changes |
+| Sticky CTA hidden | Cart / Checkout / Account / About / Story / FAQ / Contact / Policies | Source | PASS | `evelia_show_sticky_cta()` is home+product only |
+
+## 8. Pages and trust
+
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Empty WP body fallback | About / Story / FAQ / Contact / Policies | Source | PASS | `evelia_the_designed_content()`; `template_include` by slug |
+| FAQ groups | FAQ | Source | PASS | المنتج / الاستخدام / الطلب / الشحن / الدفع / الاسترجاع / الحساب / التواصل |
+| Return period | Policies / ticker | Source | PASS | 14 days **not** claimed |
+| SBC seal | Footer | Source | PASS | Token + URL unchanged; enqueue once; `bottom-left` |
+| Social | Footer / Contact / Thank you | Source | PASS | Instagram, TikTok, Snapchat, WhatsApp official |
+| AI widget | Storefront | Source | PASS | Dequeue + filters + CSS last resort. Plugin not deleted |
+
+## 9. Floating UI
+
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Seal left / WhatsApp right | Home mobile | CSS | PASS | Physical `bottom-left` seal vs `right` WhatsApp |
+| Sticky padding for seal | Home/Product 360–430 | CSS | PASS | `padding-left: 6.5rem`; WhatsApp lifted above bar |
+| WhatsApp size | Global | CSS | PASS | 2.55rem, ink, no auto-open |
+
+## 10. Technical
+
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| `php -l` all theme PHP | Theme | CLI | PASS | 0 syntax errors |
+| Zip installable | `evelia-theme.zip` | CLI | PASS | Root folder `evelia/` with `style.css` Version 2.1.0 |
+| No hardcoded 187/199 | Theme | Grep | PASS | |
+| `4%` / `72 ساعة` / `care@evelia.store` in customer templates | Theme PHP | Grep | PASS | Only appear as **banned** needles, not as copy |
+| Reduced motion | CSS | Source | PASS | Global animation/transition cut + marquee static |
+
+## 11. Cannot run here (must pass on live after upload)
+
+| Test | Page | Device | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Add/remove/qty/coupon | Cart | Incognito | PENDING | Core WooCommerce; theme only presents |
+| Guest Tabuk / Riyadh / Jeddah rates | Checkout | Phone + desktop | PENDING | Shipi/Aramex; theme does not create rates |
+| Free shipping above WC min | Cart/Checkout | Incognito | PENDING | Remainder helper reads WC zones |
+| PayTabs success/fail/cancel | Checkout | Staging gateway | PENDING | Hooks preserved |
+| Thank you + email | Order received | Incognito | PENDING | `woocommerce_thankyou_{method}` kept |
+| Multi-currency SAR→AED… | Product→Cart→Checkout | If plugin active | PENDING | UI gated on real plugin |
+| Chrome Android / Samsung / Safari iOS / Edge | All listed pages | Real devices | PENDING | Static 390 and 1440 previews generated; live pass after deploy |
+| AI widget gone for a logged-out visitor | Home | Incognito | PENDING | Cache purge required on Hostinger |
+
+## 12. Visual CSS preview (this run)
+
+Static RTL file using theme CSS + official SVG:
+
+| Viewport | Result | Notes |
+| --- | --- | --- |
+| 360×800 | See artifacts | Compact header, smaller logo, pearl ticker |
+| 390×844 | See artifacts | Sticky CTA + WhatsApp + seal clearance |
+| 430×932 | See artifacts | Same rhythm |
+| 1440×1100 | See artifacts | Two-column luminous hero, no dusty bar |

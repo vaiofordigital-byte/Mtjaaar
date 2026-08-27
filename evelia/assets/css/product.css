@@ -20,7 +20,7 @@
 }
 
 .evelia-product-descriptor {
-	color: var(--evelia-rose);
+	color: var(--evelia-mulberry);
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	font-size: 0.75rem;
@@ -54,7 +54,8 @@ span.onsale {
 }
 
 .woocommerce-product-gallery {
-	background: var(--evelia-cream);
+	background:
+		radial-gradient(80% 70% at 50% 40%, rgb(240 234 246 / 0.65), var(--evelia-pearl) 70%);
 }
 
 .woocommerce-product-gallery__image img {

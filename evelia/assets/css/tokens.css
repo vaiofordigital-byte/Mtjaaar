@@ -48,28 +48,37 @@
 }
 
 :root {
-	--evelia-ivory: #f7f3ec;
-	--evelia-paper: #fcfaf6;
-	--evelia-cream: #f3ebe0;
-	--evelia-beige: #e8dcce;
-	--evelia-line: #e0d3c4;
-	--evelia-rose: #c4a484;
-	--evelia-gold: #c4a574;
-	--evelia-ink: #3a322c;
-	--evelia-muted: #6b5e55;
-	--evelia-soft: #8a7a70;
-	--evelia-white: #fffcf8;
-	--evelia-danger: #9a3f3f;
+	--evelia-porcelain: #fffdfe;
+	--evelia-pearl: #faf8fc;
+	--evelia-mist: #f0eaf6;
+	--evelia-petal: #f8eaf1;
+	--evelia-orchid: #d9b8d4;
+	--evelia-mulberry: #5e3f58;
+	--evelia-ivory: #fffdfe;
+	--evelia-paper: #fffdfe;
+	--evelia-cream: #faf8fc;
+	--evelia-beige: #faf8fc;
+	--evelia-line: #e8e0e8;
+	--evelia-rose: #d9b8d4;
+	--evelia-gold: #5e3f58;
+	--evelia-ink: #151215;
+	--evelia-text: #342e33;
+	--evelia-muted: #746b72;
+	--evelia-soft: #746b72;
+	--evelia-white: #fffdfe;
+	--evelia-danger: #8a3d4a;
 	--evelia-ok: #4f6b4a;
 	--evelia-font: "IBM Plex Sans Arabic", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
-	--evelia-radius: 2px;
+	--evelia-radius: 4px;
 	--evelia-max: 1180px;
-	--evelia-header: 4.5rem;
-	--evelia-announce: 2.25rem;
+	--evelia-header: 4.1rem;
+	--evelia-announce: 34px;
 	--evelia-space: clamp(1.25rem, 4vw, 3.5rem);
-	--evelia-shadow: none;
+	--evelia-shadow: 0 18px 48px rgb(21 18 21 / 0.045);
+	--evelia-marquee-duration: 28s;
+	--evelia-formula-marquee-duration: 36s;
 }
 
 html {
-	background: var(--evelia-ivory);
+	background: var(--evelia-porcelain);
 }

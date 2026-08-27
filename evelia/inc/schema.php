@@ -74,7 +74,7 @@ function evelia_fallback_open_graph() {
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		$product = wc_get_product( get_the_ID() );
 		if ( $product ) {
-			$desc = wp_strip_all_tags( $product->get_short_description() );
+			$desc = wp_strip_all_tags( evelia_safe_product_excerpt( $product ) );
 		}
 	}
 

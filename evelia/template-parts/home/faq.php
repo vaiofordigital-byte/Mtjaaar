@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage FAQ accordion.
+ * Homepage FAQ accordion. One CTA after the group, never after every answer.
  *
  * @package Evelia
  */
@@ -12,6 +12,7 @@ $faqs = evelia_get_option( 'faqs' );
 if ( empty( $faqs ) ) {
 	return;
 }
+$show_cta = is_front_page() || is_home();
 ?>
 <section class="evelia-faq" id="faq">
 	<div class="evelia-container">
@@ -25,5 +26,11 @@ if ( empty( $faqs ) ) {
 				</details>
 			<?php endforeach; ?>
 		</div>
+		<?php if ( $show_cta ) : ?>
+			<div class="evelia-faq__cta">
+				<p><?php esc_html_e( 'إذا اتضحت الصورة، يمكن إتمام الطلب بهدوء.', 'evelia' ); ?></p>
+				<a class="evelia-btn evelia-btn--primary" href="#buy"><?php esc_html_e( 'اشتري الآن', 'evelia' ); ?></a>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>

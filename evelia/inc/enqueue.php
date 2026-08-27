@@ -34,13 +34,7 @@ function evelia_enqueue_assets() {
 		$ver
 	);
 
-	$needs_home = is_front_page() || is_home()
-		|| is_page_template( 'page-templates/template-about.php' )
-		|| is_page_template( 'page-templates/template-story.php' )
-		|| is_page_template( 'page-templates/template-faq.php' );
-	if ( function_exists( 'is_product' ) && is_product() ) {
-		$needs_home = true;
-	}
+	$needs_home = true;
 	if ( $needs_home ) {
 		wp_enqueue_style(
 			'evelia-home',

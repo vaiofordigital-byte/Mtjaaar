@@ -15,12 +15,12 @@ defined( 'ABSPATH' ) || exit;
  */
 function evelia_email_styles( $css ) {
 	$css .= '
-		#wrapper { background-color: #f6f1ea; }
-		#template_header { background-color: #3d342e; }
-		#template_header h1 { font-family: Georgia, "Times New Roman", serif; }
-		#template_container { border: 1px solid #e4d9cc; }
-		#template_footer { color: #6b5e55; }
-		a { color: #8a6a4f; }
+		#wrapper { background-color: #faf8fc; }
+		#template_header { background-color: #151215; }
+		#template_header h1 { font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; }
+		#template_container { border: 1px solid #e8e0e8; }
+		#template_footer { color: #746b72; }
+		a { color: #5e3f58; }
 	';
 	return $css;
 }

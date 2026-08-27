@@ -21,8 +21,8 @@ body.evelia-theme {
 	font-family: var(--evelia-font);
 	font-size: 1.05rem;
 	line-height: 1.75;
-	color: var(--evelia-ink);
-	background: var(--evelia-ivory);
+	color: var(--evelia-text);
+	background: var(--evelia-porcelain);
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -78,8 +78,8 @@ a:hover {
 
 .evelia-logo {
 	display: block;
-	width: 100%;
-	max-width: 220px;
+	width: auto;
+	max-width: 168px;
 	height: auto;
 	aspect-ratio: 1278 / 872;
 	object-fit: contain;
@@ -87,8 +87,9 @@ a:hover {
 }
 
 @media (max-width: 767px) {
-	.evelia-logo {
-		max-width: 145px;
+	.evelia-logo,
+	.evelia-brand {
+		max-width: 90px;
 	}
 }
 
@@ -100,16 +101,22 @@ a:hover {
 }
 
 .evelia-brand--footer .evelia-logo {
-	max-width: 180px;
+	max-width: 148px;
 }
 
 .evelia-kicker {
 	margin: 0 0 0.75rem;
-	font-size: 0.72rem;
-	letter-spacing: 0.22em;
-	text-transform: uppercase;
-	color: var(--evelia-rose);
+	font-size: 0.78rem;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--evelia-mulberry);
 	font-weight: 500;
+}
+
+.evelia-kicker--latin {
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	font-size: 0.7rem;
 }
 
 .evelia-lead {
@@ -140,8 +147,8 @@ a:hover {
 }
 
 .evelia-btn:hover {
-	background: #2b2521;
-	color: var(--evelia-paper);
+	background: var(--evelia-mulberry);
+	color: var(--evelia-porcelain);
 }
 
 .evelia-btn--ghost {
@@ -150,7 +157,7 @@ a:hover {
 }
 
 .evelia-btn--ghost:hover {
-	background: var(--evelia-cream);
+	background: var(--evelia-pearl);
 	color: var(--evelia-ink);
 }
 
@@ -241,7 +248,7 @@ a:hover {
 h1, h2, h3 {
 	font-weight: 600;
 	line-height: 1.35;
-	letter-spacing: -0.01em;
+	letter-spacing: 0;
 	color: var(--evelia-ink);
 }
 
@@ -286,10 +293,36 @@ body.has-evelia-whatsapp .sbc-verify-seal {
 .woocommerce-notices-wrapper,
 .woocommerce-message,
 .woocommerce-info,
-.woocommerce-error {
+.woocommerce-error,
+.woocommerce-noreviews {
 	border-radius: var(--evelia-radius);
+	border-color: var(--evelia-line) !important;
+	background: var(--evelia-pearl) !important;
+	color: var(--evelia-text) !important;
 }
 
 .woocommerce-error {
-	border-color: var(--evelia-danger);
+	border-color: var(--evelia-danger) !important;
+	background: #fbf4f6 !important;
+}
+
+.woocommerce-message {
+	border-color: var(--evelia-orchid) !important;
+}
+
+/* Last-resort storefront AI widget hide. Plugins stay installed. */
+#hostinger-ai-chatbot,
+.hostinger-ai-chatbot,
+.hostinger-ai-assistant,
+[class*="hostinger-ai"],
+[id*="hostinger-ai"],
+[class*="hstngr-ai"],
+[id*="hstngr-ai"],
+.hsr-chat-widget,
+[class*="ask-ai-widget"],
+iframe[title*="اسأل الذكاء"],
+iframe[title*="Ask AI"] {
+	display: none !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
 }

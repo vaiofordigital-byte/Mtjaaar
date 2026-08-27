@@ -27,7 +27,7 @@ if ( $product ) {
 				echo esc_html(
 					sprintf(
 						/* translators: 1: rating 2: count */
-						__( 'متوسط %1$s من 5 · %2$s تقييم حقيقي من WooCommerce', 'evelia' ),
+						__( 'متوسط %1$s من 5 · %2$s تقييم مؤكّد', 'evelia' ),
 						$rating,
 						$count
 					)

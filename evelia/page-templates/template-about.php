@@ -12,11 +12,11 @@ get_header();
 		<p class="evelia-kicker">EVELIA</p>
 		<h1 class="evelia-page-title"><?php the_title(); ?></h1>
 	</header>
-	<div class="evelia-prose">
+	<div class="evelia-prose evelia-page-prose">
 		<?php
 		while ( have_posts() ) :
 			the_post();
-			the_content();
+			evelia_the_designed_content( evelia_about_fallback() );
 		endwhile;
 		?>
 	</div>

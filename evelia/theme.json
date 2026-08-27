@@ -4,10 +4,13 @@
 	"settings": {
 		"color": {
 			"palette": [
-				{ "slug": "ivory", "color": "#f7f3ec", "name": "Ivory" },
-				{ "slug": "cream", "color": "#f3ebe0", "name": "Cream" },
-				{ "slug": "ink", "color": "#3a322c", "name": "Ink" },
-				{ "slug": "rose", "color": "#c4a484", "name": "Rose gold" }
+				{ "slug": "porcelain", "color": "#FFFDFE", "name": "Porcelain" },
+				{ "slug": "pearl", "color": "#FAF8FC", "name": "Pearl" },
+				{ "slug": "mist", "color": "#F0EAF6", "name": "Lavender mist" },
+				{ "slug": "petal", "color": "#F8EAF1", "name": "Petal blush" },
+				{ "slug": "orchid", "color": "#D9B8D4", "name": "Orchid" },
+				{ "slug": "mulberry", "color": "#5E3F58", "name": "Mulberry" },
+				{ "slug": "ink", "color": "#151215", "name": "EVELIA Ink" }
 			]
 		},
 		"typography": {

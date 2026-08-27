@@ -33,7 +33,7 @@
 		$('#evelia-faq-add').on('click', function (e) {
 			e.preventDefault();
 			var i = $('#evelia-faq-rows tr').length;
-			var row = '<tr><td><input class="widefat" type="text" name="evelia_settings[faqs][' + i + '][q]"></td><td><textarea class="widefat" rows="3" name="evelia_settings[faqs][' + i + '][a]"></textarea></td><td><button type="button" class="button evelia-faq-remove">حذف</button></td></tr>';
+			var row = '<tr><td><input class="widefat" type="text" name="evelia_settings[faqs][' + i + '][g]"></td><td><input class="widefat" type="text" name="evelia_settings[faqs][' + i + '][q]"></td><td><textarea class="widefat" rows="3" name="evelia_settings[faqs][' + i + '][a]"></textarea></td><td><button type="button" class="button evelia-faq-remove">حذف</button></td></tr>';
 			$('#evelia-faq-rows').append(row);
 		});
 

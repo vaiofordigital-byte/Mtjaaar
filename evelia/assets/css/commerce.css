@@ -11,7 +11,7 @@
 .woocommerce-checkout,
 .woocommerce-MyAccount-navigation,
 .woocommerce-MyAccount-content {
-	background: var(--evelia-paper);
+	background: var(--evelia-porcelain);
 	border: 1px solid var(--evelia-line);
 	padding: 1.25rem;
 }
@@ -34,12 +34,60 @@
 }
 
 .woocommerce #payment {
-	background: var(--evelia-ivory);
-	border-radius: var(--evelia-radius);
+	background: transparent;
+	border-radius: 0;
+}
+
+.woocommerce #payment .payment_methods {
+	list-style: none;
+	padding: 0;
+	margin: 0;
 }
 
 .woocommerce #payment .payment_methods > li {
-	border-color: var(--evelia-line) !important;
+	border: 1px solid var(--evelia-line) !important;
+	background: var(--evelia-pearl);
+	margin: 0 0 0.65rem;
+	padding: 0.85rem 1rem;
+	min-height: 3.6rem;
+	border-radius: var(--evelia-radius);
+}
+
+.woocommerce #payment .payment_methods > li.wc_payment_method {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.woocommerce #payment .payment_methods li.wc_payment_method > label {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	width: 100%;
+	margin: 0;
+}
+
+.woocommerce #payment .payment_methods li input[type="radio"] {
+	margin-inline-end: 0.5rem;
+	accent-color: var(--evelia-ink);
+}
+
+.woocommerce #payment .payment_methods li.wc_payment_method.payment_method_selected,
+.woocommerce #payment .payment_methods > li:has(input:checked) {
+	border-color: var(--evelia-ink) !important;
+	background: var(--evelia-porcelain);
+}
+
+.woocommerce #payment .payment_box {
+	width: 100%;
+	background: transparent !important;
+	padding-inline-start: 1.6rem;
+}
+
+.woocommerce #payment img {
+	height: 22px;
+	width: auto;
+	max-height: 22px;
 }
 
 .woocommerce #place_order,
@@ -48,7 +96,7 @@
 .woocommerce a.button.alt,
 .woocommerce button.button {
 	background: var(--evelia-ink) !important;
-	color: var(--evelia-paper) !important;
+	color: var(--evelia-porcelain) !important;
 	border: 0 !important;
 	border-radius: var(--evelia-radius) !important;
 	font: inherit !important;
@@ -58,12 +106,18 @@
 .woocommerce .checkout-button:hover,
 .woocommerce button.button.alt:hover,
 .woocommerce #place_order:hover {
-	background: #2b2521 !important;
+	background: var(--evelia-mulberry) !important;
 }
 
 .evelia-checkout-wrap #order_review_heading,
-.evelia-checkout-wrap .woocommerce-billing-fields h3 {
+.evelia-checkout-wrap .woocommerce-billing-fields h3,
+.evelia-checkout-wrap .woocommerce-shipping-fields h3,
+.evelia-checkout-wrap .woocommerce-additional-fields h3 {
 	font-size: 1.15rem;
+}
+
+.evelia-checkout-compact .evelia-footer__grid {
+	grid-template-columns: 1fr;
 }
 
 .evelia-ship-progress {

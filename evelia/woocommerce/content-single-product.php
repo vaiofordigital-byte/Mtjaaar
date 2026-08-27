@@ -19,6 +19,7 @@ if ( post_password_required() ) {
 }
 ?>
 <div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'evelia-single-product', $product ); ?>>
+	<div id="product-top"></div>
 	<?php if ( function_exists( 'woocommerce_breadcrumb' ) ) : ?>
 		<div class="evelia-container"><?php woocommerce_breadcrumb(); ?></div>
 	<?php endif; ?>

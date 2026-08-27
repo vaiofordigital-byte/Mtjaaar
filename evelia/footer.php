@@ -69,7 +69,7 @@ $toner   = $product ? $product->get_permalink() : home_url( '/#buy' );
 		</div>
 
 		<div>
-			<p class="evelia-footer__title"><?php esc_html_e( 'الدعم', 'evelia' ); ?></p>
+			<p class="evelia-footer__title"><?php esc_html_e( 'المساعدة', 'evelia' ); ?></p>
 			<?php if ( has_nav_menu( 'footer_support' ) ) : ?>
 				<?php
 				wp_nav_menu(

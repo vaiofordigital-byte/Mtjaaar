@@ -9,6 +9,9 @@ if ( ! evelia_section_enabled( 'formula' ) ) {
 	return;
 }
 $extra = evelia_get_option( 'formula_extra' );
+if ( $extra && evelia_copy_has_banned_claim( $extra ) ) {
+	$extra = '';
+}
 ?>
 <section class="evelia-formula" id="formula">
 	<div class="evelia-container">

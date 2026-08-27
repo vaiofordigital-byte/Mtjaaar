@@ -15,7 +15,17 @@ defined( 'ABSPATH' ) || exit;
 function evelia_default_settings() {
 	return array(
 		'announcement_enabled'     => '1',
-		'announcement_text'        => 'شحن مجاني للطلبات المؤهلة',
+		'announcement_text'        => '',
+		'top_marquee'              => "{free_shipping}\nاكتشفي جمالك الطبيعي مع EVELIA\nعناية فاخرة لبشرة مشرقة وناعمة\nموثّق عبر المركز السعودي للأعمال\n{payments}\nEVELIA · SKINCARE & BEAUTY",
+		'top_marquee_separator'    => '✦',
+		'top_marquee_speed'        => '28',
+		'top_marquee_motion'       => '1',
+		'formula_marquee'          => "FORMULA 01\nNIACINAMIDE 5%\nBRIGHTENING + RADIANCE\nFACIAL TONER\n150 mL\nMADE IN SAUDI ARABIA",
+		'formula_marquee_separator'=> '✿',
+		'formula_marquee_speed'    => '36',
+		'formula_marquee_motion'   => '1',
+		'product_display_name'     => 'EVELIA FACIAL TONER',
+		'product_short_copy'       => 'تونر الوجه Formula 01 لإشراق ونضارة البشرة. ١٥٠ ملل، صنع في السعودية.',
 		'header_cta_text'          => 'اشتري الآن',
 		'hero_kicker'              => 'EVELIA — SKINCARE & BEAUTY',
 		'hero_headline'            => 'تونر الوجه لإشراقةٍ هادئة',
@@ -24,7 +34,7 @@ function evelia_default_settings() {
 		'hero_secondary_cta'       => 'اكتشفي التركيبة',
 		'hero_image_id'            => 0,
 		'product_id'               => 0,
-		'product_descriptor'       => 'Brightening & Radiance · Facial Toner · Formula 01',
+		'product_descriptor'       => 'Formula 01 · Brightening + Radiance',
 		'product_size_label'       => '١٥٠ ملل',
 		'formula_niacinamide'      => 'Niacinamide 5%',
 		'formula_extra'            => '',
@@ -33,36 +43,36 @@ function evelia_default_settings() {
 		'trust_1_text'             => 'Made in Saudi Arabia',
 		'trust_2_title'            => '١٥٠ ملل',
 		'trust_2_text'             => 'Facial Toner',
-		'trust_3_title'            => 'دفع آمن',
-		'trust_3_text'             => 'عبر بوابات WooCommerce المفعّلة',
-		'trust_4_title'            => 'شحن موثوق',
-		'trust_4_text'             => 'يُحسب تلقائياً عند إتمام الطلب',
+		'trust_3_title'            => 'دفع آمن وموثوق',
+		'trust_3_text'             => 'اختاري وسيلة الدفع المتاحة لك بأمان',
+		'trust_4_title'            => 'توصيل موثوق',
+		'trust_4_text'             => 'حسب عنوان التسليم',
 		'trust_5_title'            => 'دعم مباشر',
 		'trust_5_text'             => 'واتساب وبريد رسمي',
 		'why_headline'             => 'لماذا EVELIA',
-		'why_intro'                => 'علامة سعودية من تبوك، مبنية حول مستحضر واحد يُقدَّم بوضوح: التركيبة، الحجم، الأصل، والسعر الحقيقي من المتجر.',
-		'why_1_title'              => 'منتج واحد، تجربة كاملة',
-		'why_1_text'               => 'صُمم المتجر حول التونر لا حول كتالوج فارغ. كل صفحة تقود إلى فهم المنتج ثم شرائه بهدوء.',
+		'why_intro'                => 'عناية سعودية من تبوك، مبنية حول مستحضر واحد يُقدَّم بهدوء: تركيبة واضحة، طقس يومي رقيق، وثقة يمكن التحقق منها.',
+		'why_1_title'              => 'بساطة مقصودة',
+		'why_1_text'               => 'مستحضر واحد يكتمل حوله الروتين. لا تشتيت، ولا وعود زائدة — فقط عناية تُفهم من أول نظرة.',
 		'why_2_title'              => 'صنع في السعودية',
-		'why_2_text'               => 'من تبوك إلى بابك. الأصل معلن، والتوثيق الرسمي ظاهر في أسفل الموقع.',
-		'why_3_title'              => 'وضوح بلا مبالغة',
-		'why_3_text'               => 'لا نعد بما لا نملكه. السعر من WooCommerce، والشحن من شركة الشحن، والدفع من البوابة المعتمدة.',
-		'why_4_title'              => 'عناية تُشترى براحة',
-		'why_4_text'               => 'سلة لا تُفتح وحدها، ولا نوافذ منبثقة، ولا عدّ تنازلي مصطنع. المتجر يظهر كما هو.',
+		'why_2_text'               => 'من تبوك إلى بابك. الأصل معلن، والمتجر موثّق عبر المركز السعودي للأعمال.',
+		'why_3_title'              => 'وضوح يليق بالعناية',
+		'why_3_text'               => 'نشارك ما نؤكده: Formula 01، Niacinamide 5٪، ١٥٠ ملل. وما لا نؤكده لا نعرضه.',
+		'why_4_title'              => 'طقس يومي رقيق',
+		'why_4_text'               => 'لحظة قصيرة بعد التنظيف، قبل بقية خطواتك. عناية هادئة تُرافق الإشراق لا تُجهد البشرة بادعاءات.',
 		'benefits_headline'        => 'ما يقدّمه التونر',
 		'benefit_1_title'          => 'إشراق ونضارة',
 		'benefit_1_text'           => 'Formula 01 لإشراقة البشرة ونضارتها، كما هو مدوّن على هوية المنتج.',
 		'benefit_2_title'          => 'نياسيناميد ٥٪',
 		'benefit_2_text'           => 'مكوّن مؤكد في التركيبة: Niacinamide 5٪.',
 		'benefit_3_title'          => 'استخدام يومي هادئ',
-		'benefit_3_text'           => 'مستحضر عناية يمكن إدخاله في روتين الصباح والمساء وفق تعليمات العبوة.',
+		'benefit_3_text'           => 'خطوة خفيفة يمكن إدخالها في روتين الصباح والمساء وفق تعليمات العبوة.',
 		'story_headline'           => 'قصة EVELIA',
-		'story_text'               => 'EVELIA علامة عناية سعودية من تبوك. نبدأ بتونر الوجه — Brightening & Radiance — ونقدّمه كما يستحق: بهدوء، ووضوح، وثقة يمكن التحقق منها.',
+		'story_text'               => 'EVELIA علامة عناية سعودية من تبوك. نبدأ بتونر الوجه — Brightening + Radiance — ونقدّمه كما يستحق: بنور هادئ، وتركيبة واضحة، وثقة يمكن التحقق منها.',
 		'how_to_headline'          => 'طريقة الاستخدام',
 		'how_to_text'              => 'بعد تنظيف البشرة، ضعي كمية مناسبة من التونر على الوجه بلطف، ثم أكملي روتين العناية المعتاد. اتبعي دائماً التعليمات المدوّنة على العبوة.',
 		'faq_headline'             => 'الأسئلة الشائعة',
 		'cta_headline'             => 'جاهزة لاكتشاف EVELIA؟',
-		'cta_text'                 => 'اختاري التونر، أضيفيه إلى السلة أو اشتريه مباشرة. السعر والشحن والدفع تُحسب من WooCommerce كما هي.',
+		'cta_text'                 => 'اكتشفي التونر بوضوح: التركيبة، الحجم، والأصل. ثم أتمي طلبك بهدوء.',
 		'footer_about'             => 'EVELIA — SKINCARE & BEAUTY. علامة عناية سعودية من تبوك.',
 		'email'                    => 'support@eveliaskincare.com',
 		'whatsapp'                 => '0507952526',
@@ -84,6 +94,8 @@ function evelia_default_settings() {
 		'show_whatsapp'            => '1',
 		'show_sticky_cta'          => '1',
 		'show_announcement'        => '1',
+		'show_formula_marquee'     => '1',
+		'show_commerce_trust'      => '1',
 		'faqs'                     => array(),
 	);
 }
@@ -96,42 +108,67 @@ function evelia_default_settings() {
 function evelia_default_faqs() {
 	return array(
 		array(
+			'g' => 'المنتج',
 			'q' => 'ما هو منتج EVELIA؟',
 			'a' => 'تونر الوجه EVELIA Facial Toner — Formula 01 لإشراق ونضارة البشرة، بحجم ١٥٠ ملل، مصنوع في المملكة العربية السعودية.',
 		),
 		array(
+			'g' => 'المنتج',
 			'q' => 'ما المكوّن المؤكد في التركيبة؟',
-			'a' => 'Niacinamide 5٪. أي مكوّنات إضافية تُعرض فقط إن وُجدت في بيانات المنتج داخل WooCommerce أو في إعدادات EVELIA.',
+			'a' => 'Niacinamide 5٪. لا نعرض مكوّنات أو نتائج غير مؤكدة على المتجر.',
 		),
 		array(
+			'g' => 'المنتج',
+			'q' => 'أين يُصنع التونر؟',
+			'a' => 'صُنع في المملكة العربية السعودية. EVELIA علامة من تبوك.',
+		),
+		array(
+			'g' => 'الاستخدام',
 			'q' => 'كيف أستخدم التونر؟',
 			'a' => 'بعد تنظيف البشرة، ضعي كمية مناسبة على الوجه بلطف ثم أكملي روتينك. راجعي تعليمات العبوة دائماً.',
 		),
 		array(
-			'q' => 'هل يناسب كل أنواع البشرة؟',
-			'a' => 'اتبع تعليمات العبوة واستشيري مختصاً إذا كانت بشرتك شديدة الحساسية أو لديكِ حالة تستدعي تقييماً طبياً. لا نقدّم ادعاءات طبية.',
-		),
-		array(
+			'g' => 'الاستخدام',
 			'q' => 'كيف يُحفظ المنتج؟',
 			'a' => 'يُحفظ وفقاً لتعليمات العبوة، بعيداً عن الحرارة المفرطة وأشعة الشمس المباشرة.',
 		),
 		array(
-			'q' => 'كيف يُحسب الشحن؟',
-			'a' => 'الشحن يُحسب تلقائياً في صفحة الدفع عبر إعدادات WooCommerce وشركة الشحن المعتمدة (Aramex عبر التكامل المفعّل). القالب لا يفرض أسعاراً ثابتة.',
+			'g' => 'الطلب',
+			'q' => 'كيف أتمّم الطلب؟',
+			'a' => 'اختاري التونر، حددي الكمية، ثم أضيفيه إلى السلة أو اضغطي اشتري الآن للانتقال مباشرة إلى إتمام الطلب.',
 		),
 		array(
+			'g' => 'الطلب',
+			'q' => 'هل يظهر السعر النهائي قبل التأكيد؟',
+			'a' => 'نعم. السعر النهائي واضح في السلة وصفحة إتمام الطلب قبل تأكيد الطلب.',
+		),
+		array(
+			'g' => 'الشحن',
+			'q' => 'كيف تُحسب تكلفة الشحن؟',
+			'a' => 'تظهر خيارات وتكلفة الشحن المناسبة تلقائياً حسب عنوان التسليم عند إتمام الطلب.',
+		),
+		array(
+			'g' => 'الشحن',
 			'q' => 'متى يصبح الشحن مجانياً؟',
-			'a' => 'عند استيفاء حد الشحن المجاني المعرّف في WooCommerce. يظهر المتبقي للعميلة بشكل ديناميكي إن وُجد هذا الإعداد.',
+			'a' => 'عند استيفاء حد الشحن المجاني المعتمد في المتجر. يظهر المتبقي داخل السلة إن وُجد هذا الخيار.',
 		),
 		array(
-			'q' => 'ما وسائل الدفع؟',
-			'a' => 'تظهر في صفحة الدفع البوابات المفعّلة فعلياً في WooCommerce (مثل مدى، فيزا، ماستركارد، Apple Pay أو غيرها حسب الإضافة).',
+			'g' => 'الدفع',
+			'q' => 'ما وسائل الدفع المتاحة؟',
+			'a' => 'اختاري وسيلة الدفع المتاحة لك بأمان عند إتمام الطلب. تظهر الوسائل المفعّلة فقط.',
 		),
 		array(
-			'q' => 'كيف أتابع الطلب أو أطلب استرجاعاً؟',
-			'a' => 'من حسابي بعد تسجيل الدخول، أو عبر البريد support@eveliaskincare.com وواتساب 0507952526. راجعي سياسة الاسترجاع.',
+			'g' => 'الاسترجاع',
+			'q' => 'كيف أطلب استرجاعاً؟',
+			'a' => 'تواصلي معنا عبر البريد support@eveliaskincare.com أو واتساب 0507952526 مع رقم الطلب. يُدار الاسترجاع وفق سياسة المتجر المعتمدة.',
 		),
 		array(
+			'g' => 'الحساب',
+			'q' => 'كيف أتابع طلباتي؟',
+			'a' => 'من صفحة حسابي بعد تسجيل الدخول يمكنكِ رؤية الطلبات والعناوين وتفاصيل الحساب.',
+		),
+		array(
+			'g' => 'التواصل',
 			'q' => 'كيف أتواصل مع EVELIA؟',
 			'a' => 'البريد support@eveliaskincare.com — واتساب 0507952526 — إنستغرام @eveliaskincare — تيك توك @eveliaskincare — سناب شات eveliaskin.',
 		),
@@ -468,6 +505,14 @@ function evelia_sanitize_settings( $input ) {
 	$defaults = evelia_default_settings();
 	$clean    = array();
 	$text_keys = array(
+		'product_display_name',
+		'product_short_copy',
+		'top_marquee',
+		'top_marquee_separator',
+		'top_marquee_speed',
+		'formula_marquee',
+		'formula_marquee_separator',
+		'formula_marquee_speed',
 		'announcement_text',
 		'header_cta_text',
 		'hero_kicker',
@@ -539,11 +584,15 @@ function evelia_sanitize_settings( $input ) {
 		'show_sticky_cta',
 		'show_announcement',
 		'announcement_enabled',
+		'top_marquee_motion',
+		'formula_marquee_motion',
+		'show_formula_marquee',
+		'show_commerce_trust',
 	);
 
 	foreach ( $text_keys as $key ) {
 		$value = isset( $input[ $key ] ) ? $input[ $key ] : ( $defaults[ $key ] ?? '' );
-		if ( in_array( $key, array( 'why_intro', 'story_text', 'how_to_text', 'cta_text', 'footer_about', 'formula_extra', 'why_1_text', 'why_2_text', 'why_3_text', 'why_4_text', 'benefit_1_text', 'benefit_2_text', 'benefit_3_text' ), true ) ) {
+		if ( in_array( $key, array( 'why_intro', 'story_text', 'how_to_text', 'cta_text', 'footer_about', 'formula_extra', 'why_1_text', 'why_2_text', 'why_3_text', 'why_4_text', 'benefit_1_text', 'benefit_2_text', 'benefit_3_text', 'product_short_copy', 'top_marquee', 'formula_marquee' ), true ) ) {
 			$clean[ $key ] = wp_kses_post( $value );
 		} elseif ( 'email' === $key ) {
 			$clean[ $key ] = sanitize_email( $value );
@@ -558,6 +607,9 @@ function evelia_sanitize_settings( $input ) {
 
 	$clean['hero_image_id'] = isset( $input['hero_image_id'] ) ? absint( $input['hero_image_id'] ) : 0;
 	$clean['product_id']    = isset( $input['product_id'] ) ? absint( $input['product_id'] ) : 0;
+	$clean['top_marquee_speed']     = isset( $input['top_marquee_speed'] ) ? max( 12, min( 60, absint( $input['top_marquee_speed'] ) ) ) : 28;
+	$clean['formula_marquee_speed'] = isset( $input['formula_marquee_speed'] ) ? max( 12, min( 80, absint( $input['formula_marquee_speed'] ) ) ) : 36;
+	$clean['_version'] = 210;
 
 	$clean['instagram'] = ltrim( $clean['instagram'], '@' );
 	$clean['tiktok']    = ltrim( $clean['tiktok'], '@' );
@@ -571,10 +623,12 @@ function evelia_sanitize_settings( $input ) {
 			}
 			$q = isset( $row['q'] ) ? sanitize_text_field( $row['q'] ) : '';
 			$a = isset( $row['a'] ) ? wp_kses_post( $row['a'] ) : '';
+			$g = isset( $row['g'] ) ? sanitize_text_field( $row['g'] ) : '';
 			if ( '' === $q && '' === $a ) {
 				continue;
 			}
 			$faqs[] = array(
+				'g' => $g,
 				'q' => $q,
 				'a' => $a,
 			);
@@ -597,4 +651,40 @@ function evelia_page_url( $slug ) {
 		return get_permalink( $page );
 	}
 	return home_url( '/' . trim( $slug, '/' ) . '/' );
+}
+
+/**
+ * Homepage section order used by front-page and index.
+ *
+ * @return string[]
+ */
+function evelia_home_parts() {
+	return array(
+		'hero',
+		'trust',
+		'featured',
+		'why',
+		'benefits',
+		'story',
+		'formula',
+		'formula-marquee',
+		'how-to',
+		'faq',
+		'reviews',
+		'commerce-trust',
+		'cta',
+	);
+}
+
+/**
+ * True when the current page body has real text (not empty Gutenberg husk).
+ *
+ * @param int $post_id Post ID.
+ * @return bool
+ */
+function evelia_page_has_copy( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$raw     = get_post_field( 'post_content', $post_id );
+	$text    = trim( wp_strip_all_tags( (string) $raw ) );
+	return '' !== $text;
 }

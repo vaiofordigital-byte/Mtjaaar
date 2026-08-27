@@ -75,7 +75,18 @@ function evelia_filter_product_tabs( $tabs ) {
 	if ( isset( $tabs['additional_information'] ) && evelia_is_one_product_store() ) {
 		unset( $tabs['additional_information'] );
 	}
+	if ( isset( $tabs['description'] ) ) {
+		$tabs['description']['callback'] = 'evelia_product_description_tab';
+	}
 	return $tabs;
+}
+
+/**
+ * Description tab uses official copy when WooCommerce text has banned claims.
+ */
+function evelia_product_description_tab() {
+	$product = wc_get_product( get_the_ID() );
+	echo '<div class="evelia-prose">' . wp_kses_post( wpautop( evelia_safe_product_excerpt( $product ) ) ) . '</div>';
 }
 
 /**
@@ -169,18 +180,19 @@ function evelia_single_product_descriptor() {
 function evelia_single_product_reassurance() {
 	$min = evelia_free_shipping_minimum();
 	echo '<ul class="evelia-reassurance">';
-	echo '<li>' . esc_html__( 'الدفع عبر البوابات المفعّلة في WooCommerce عند إتمام الطلب.', 'evelia' ) . '</li>';
+	echo '<li>' . esc_html__( 'دفع آمن وموثوق — اختاري وسيلة الدفع المتاحة لك بأمان عند إتمام الطلب.', 'evelia' ) . '</li>';
 	if ( $min > 0 && function_exists( 'wc_price' ) ) {
 		echo '<li>' . wp_kses_post(
 			sprintf(
 				/* translators: %s: formatted minimum */
-				__( 'الشحن المجاني للطلبات المؤهلة حسب إعدادات المتجر (حد أدنى %s حيث ينطبق).', 'evelia' ),
+				__( 'شحن مجاني للطلبات فوق %s داخل المملكة، حيث ينطبق.', 'evelia' ),
 				wc_price( $min )
 			)
 		) . '</li>';
 	} else {
-		echo '<li>' . esc_html__( 'تكلفة الشحن تُحسب تلقائياً في صفحة الدفع حسب العنوان.', 'evelia' ) . '</li>';
+		echo '<li>' . esc_html__( 'توصيل موثوق إلى عنوانك. تظهر خيارات وتكلفة الشحن تلقائياً حسب عنوان التسليم.', 'evelia' ) . '</li>';
 	}
+	echo '<li>' . esc_html__( 'السعر النهائي واضح قبل تأكيد الطلب.', 'evelia' ) . '</li>';
 	echo '<li>' . esc_html__( 'متجر موثّق عبر المركز السعودي للأعمال.', 'evelia' ) . '</li>';
 	echo '</ul>';
 }

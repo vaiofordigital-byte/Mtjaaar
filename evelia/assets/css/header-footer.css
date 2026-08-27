@@ -1,23 +1,108 @@
 .evelia-announce {
-	background: var(--evelia-ink);
-	color: var(--evelia-paper);
-	text-align: center;
-	font-size: 0.82rem;
-	letter-spacing: 0.06em;
-	padding: 0.45rem 1rem;
-	min-height: var(--evelia-announce);
+	background: var(--evelia-pearl);
+	color: var(--evelia-ink);
+	border-block-end: 1px solid var(--evelia-line);
+	height: var(--evelia-announce);
+	overflow: hidden;
+	display: flex;
+	align-items: center;
 }
 
-.evelia-announce p {
-	margin: 0;
+.evelia-announce__viewport {
+	width: 100%;
+	overflow: hidden;
+}
+
+.evelia-announce__track {
+	display: flex;
+	width: max-content;
+	animation: evelia-marquee var(--evelia-marquee-duration) linear infinite;
+}
+
+html[dir="rtl"] .evelia-announce__track {
+	animation-name: evelia-marquee-rtl;
+}
+
+.evelia-announce__group {
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+	font-size: 0.72rem;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.evelia-announce__item,
+.evelia-announce__sep {
+	padding-inline: 1.15rem;
+}
+
+.evelia-announce__sep {
+	color: var(--evelia-orchid);
+	opacity: 0.85;
+}
+
+.evelia-announce.is-static .evelia-announce__track,
+.evelia-formula-marquee.is-static .evelia-formula-marquee__track {
+	animation: none;
+	width: 100%;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.evelia-announce.is-static .evelia-announce__group:last-child,
+.evelia-formula-marquee.is-static .evelia-formula-marquee__group:last-child {
+	display: none;
+}
+
+.evelia-announce.is-static .evelia-announce__group {
+	white-space: normal;
+	justify-content: center;
+	flex-wrap: wrap;
+	padding-block: 0.35rem;
+}
+
+@keyframes evelia-marquee {
+	to { transform: translateX(-50%); }
+}
+
+@keyframes evelia-marquee-rtl {
+	to { transform: translateX(50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.evelia-announce__track,
+	.evelia-formula-marquee__track {
+		animation: none !important;
+		width: 100%;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+	.evelia-announce__group:last-child,
+	.evelia-formula-marquee__group:last-child {
+		display: none;
+	}
+	.evelia-announce__group,
+	.evelia-formula-marquee__group {
+		white-space: normal;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+}
+
+@media (max-width: 767px) {
+	:root {
+		--evelia-announce: 30px;
+		--evelia-header: 3.35rem;
+	}
 }
 
 .evelia-header {
 	position: sticky;
 	inset-block-start: 0;
 	z-index: 50;
-	background: color-mix(in srgb, var(--evelia-ivory) 92%, white);
-	backdrop-filter: saturate(1.1) blur(10px);
+	background: color-mix(in srgb, var(--evelia-porcelain) 88%, white);
+	backdrop-filter: saturate(1.05) blur(12px);
 	border-block-end: 1px solid var(--evelia-line);
 }
 
@@ -29,6 +114,23 @@
 	grid-template-columns: auto 1fr auto;
 	align-items: center;
 	gap: 1rem;
+}
+
+.evelia-header--compact .evelia-header__inner {
+	grid-template-columns: 1fr auto;
+	min-height: 3.1rem;
+}
+
+.evelia-header--compact .evelia-header__menu-spacer {
+	display: none;
+}
+
+.evelia-header--compact .evelia-brand {
+	justify-self: start;
+}
+
+.evelia-header--compact .evelia-logo {
+	max-width: 108px;
 }
 
 .evelia-header__nav {
@@ -75,7 +177,7 @@
 	padding-inline: 0.2rem;
 	border-radius: 99px;
 	background: var(--evelia-ink);
-	color: var(--evelia-paper);
+	color: var(--evelia-porcelain);
 	font-size: 0.65rem;
 	display: grid;
 	place-items: center;
@@ -103,7 +205,7 @@
 	inset-block: 0;
 	inset-inline-start: 0;
 	width: min(100%, 22rem);
-	background: var(--evelia-paper);
+	background: var(--evelia-porcelain);
 	padding: 1.25rem;
 	overflow: auto;
 	border-inline-end: 1px solid var(--evelia-line);
@@ -112,14 +214,18 @@
 .evelia-mini-cart__panel {
 	inset-inline-start: auto;
 	inset-inline-end: 0;
+	width: min(100%, 22.5rem);
+	background: var(--evelia-porcelain);
 	border-inline-end: 0;
 	border-inline-start: 1px solid var(--evelia-line);
+	box-shadow: none;
 }
 
-.evelia-mini-cart__backdrop {
+.evelia-mini-cart__backdrop,
+.evelia-mobile-nav__backdrop {
 	position: absolute;
 	inset: 0;
-	background: rgb(58 50 44 / 0.28);
+	background: rgb(21 18 21 / 0.18);
 }
 
 .evelia-mobile-nav__head,
@@ -127,7 +233,92 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin-bottom: 1.5rem;
+	margin-bottom: 1.25rem;
+}
+
+.evelia-mini-cart__head h2 {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 500;
+}
+
+.evelia-mini-cart .widget_shopping_cart_content .woocommerce-mini-cart-item {
+	display: grid;
+	grid-template-columns: 4.4rem 1fr auto;
+	gap: 0.75rem;
+	align-items: start;
+	padding: 0.85rem 0;
+	border-block-end: 1px solid var(--evelia-line);
+	list-style: none;
+}
+
+.evelia-mini-cart .widget_shopping_cart_content img {
+	width: 4.4rem;
+	height: 4.4rem;
+	object-fit: cover;
+	background: var(--evelia-pearl);
+}
+
+.evelia-mini-cart .remove,
+.evelia-mini-cart a.remove {
+	order: 3;
+	grid-column: 3;
+	grid-row: 1;
+	text-decoration: none;
+	color: var(--evelia-muted);
+	font-size: 1.1rem;
+	line-height: 1;
+}
+
+.evelia-mini-cart .quantity,
+.evelia-mini-cart .quantity .qty {
+	font-size: 0.85rem;
+}
+
+.evelia-mini-cart .total {
+	margin-top: 1rem;
+	font-weight: 600;
+}
+
+.evelia-mini-cart .buttons {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+	margin-top: 1rem;
+}
+
+.evelia-mini-cart .buttons a,
+.evelia-mini-cart .buttons .button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	margin: 0;
+	min-height: 2.7rem;
+	text-decoration: none;
+	border-radius: var(--evelia-radius);
+	font: inherit;
+}
+
+.evelia-mini-cart .buttons a.wc-forward,
+.evelia-mini-cart .buttons .button.wc-forward:not(.checkout) {
+	background: transparent;
+	color: var(--evelia-ink);
+	border: 1px solid var(--evelia-ink);
+}
+
+.evelia-mini-cart .buttons a.checkout,
+.evelia-mini-cart .buttons .checkout {
+	background: var(--evelia-ink);
+	color: var(--evelia-porcelain);
+	border: 1px solid var(--evelia-ink);
+}
+
+.evelia-mini-cart input[type="search"],
+.evelia-mini-cart .search-field,
+.evelia-mini-cart .wc-block-product-search,
+.evelia-mini-cart .wp-block-search {
+	display: none !important;
 }
 
 .evelia-nav--mobile,
@@ -142,7 +333,7 @@ body.evelia-lock {
 }
 
 .evelia-footer {
-	background: var(--evelia-cream);
+	background: var(--evelia-porcelain);
 	border-block-start: 1px solid var(--evelia-line);
 	padding: 3.5rem 0 0;
 	margin-top: 2rem;
@@ -157,10 +348,11 @@ body.evelia-lock {
 }
 
 .evelia-footer__title {
-	font-size: 0.78rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--evelia-rose);
+	font-size: 0.92rem;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--evelia-ink);
+	font-weight: 600;
 	margin: 0 0 0.9rem;
 }
 
@@ -176,6 +368,11 @@ body.evelia-lock {
 	text-decoration: none;
 	color: var(--evelia-muted);
 	font-size: 0.95rem;
+}
+
+.evelia-footer__list a:hover,
+.evelia-social a:hover {
+	color: var(--evelia-ink);
 }
 
 .evelia-footer__list li,
@@ -205,15 +402,15 @@ body.evelia-lock {
 
 .evelia-whatsapp {
 	position: fixed;
-	right: 1rem;
+	right: 0.85rem;
 	left: auto;
 	bottom: 1rem;
 	z-index: 35;
-	width: 3rem;
-	height: 3rem;
+	width: 2.55rem;
+	height: 2.55rem;
 	border-radius: 50%;
-	background: #3a322c;
-	color: #f7f3ec;
+	background: var(--evelia-ink);
+	color: var(--evelia-porcelain);
 	display: grid;
 	place-items: center;
 	text-decoration: none;
@@ -221,7 +418,13 @@ body.evelia-lock {
 }
 
 body.has-evelia-sticky-cta .evelia-whatsapp {
-	bottom: 5.75rem;
+	bottom: calc(5.6rem + env(safe-area-inset-bottom));
+}
+
+body.evelia-checkout-compact .evelia-whatsapp,
+body.evelia-checkout-compact .evelia-announce,
+body.evelia-checkout-compact .evelia-sticky-cta {
+	display: none !important;
 }
 
 .evelia-sticky-cta {
@@ -235,6 +438,9 @@ body.has-evelia-sticky-cta .evelia-whatsapp {
 	}
 	.evelia-header__menu {
 		display: inline-grid;
+	}
+	.evelia-header--compact .evelia-header__menu {
+		display: none;
 	}
 	.evelia-header__inner {
 		grid-template-columns: auto 1fr auto;
@@ -258,9 +464,9 @@ body.has-evelia-sticky-cta .evelia-whatsapp {
 		right: 0;
 		bottom: 0;
 		z-index: 30;
-		padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
-		padding-left: 6.25rem;
-		background: var(--evelia-paper);
+		padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+		padding-left: 6.5rem;
+		background: var(--evelia-porcelain);
 		border-block-start: 1px solid var(--evelia-line);
 	}
 	.evelia-sticky-cta .evelia-btn {

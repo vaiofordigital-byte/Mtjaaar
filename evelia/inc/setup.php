@@ -72,12 +72,19 @@ function evelia_body_classes( $classes ) {
 		$classes[] = 'evelia-one-product';
 	}
 
-	if ( evelia_section_enabled( 'sticky_cta' ) && ! evelia_is_commerce_chrome_hidden() && ! evelia_is_policy_context() ) {
+	if ( function_exists( 'evelia_show_sticky_cta' ) && evelia_show_sticky_cta() ) {
 		$classes[] = 'has-evelia-sticky-cta';
 	}
 
-	if ( evelia_section_enabled( 'whatsapp' ) ) {
+	if ( evelia_section_enabled( 'whatsapp' ) && ! ( function_exists( 'evelia_is_compact_checkout' ) && evelia_is_compact_checkout() ) ) {
 		$classes[] = 'has-evelia-whatsapp';
+	}
+
+	if ( function_exists( 'is_checkout' ) && is_checkout() ) {
+		$classes[] = 'evelia-checkout-mode';
+	}
+	if ( function_exists( 'evelia_is_compact_checkout' ) && evelia_is_compact_checkout() ) {
+		$classes[] = 'evelia-checkout-compact';
 	}
 
 	return $classes;

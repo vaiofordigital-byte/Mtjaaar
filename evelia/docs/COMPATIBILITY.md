@@ -18,12 +18,7 @@
 - PayTabs (`paytabs-woocommerce-main`) — Mada / cards / Apple Pay / STC Pay icons
 - Tabby (`tabby/v1` REST, `checkout.tabby.sa`)
 - Commerce OS (`commerce-os/v1`)
-- Hostinger Reach, Tools, AI
-- LiteSpeed Cache
-- Google Site Kit
-- All in One SEO
-- WPForms
-- Jetpack, Pinterest, Google Listings & Ads namespaces present
+- Hostinger Reach, Tools, AI (storefront chat widget is disabled by theme hooks; plugin remains)
 
 ## Theme compatibility rules
 - Theme = presentation
@@ -32,6 +27,13 @@
 - Currency conversion = dedicated plugin only
 - Marketing pixels = dedicated plugins
 - Commerce OS dashboards = untouched
+- Future gateways (Moyasar / Tabby / Tamara already or later): styled as generic payment cards; no hardcoded method list
+
+## 2.1.0 storefront guards
+- `woocommerce_product_get_name` / `the_title` display `EVELIA FACIAL TONER` on the front only
+- Description tab callback replaces banned WooCommerce product copy
+- `template_include` maps about/story/faq/contact/shipping/returns/privacy/terms slugs to designed templates
+
 
 ## Template overrides (minimal)
 | File | Why |

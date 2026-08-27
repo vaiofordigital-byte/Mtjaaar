@@ -113,6 +113,7 @@ function evelia_render_settings_page() {
 
 			<h2 class="nav-tab-wrapper evelia-admin-tabs">
 				<a href="#evelia-tab-brand" class="nav-tab nav-tab-active"><?php esc_html_e( 'الهوية والتواصل', 'evelia' ); ?></a>
+				<a href="#evelia-tab-marquees" class="nav-tab"><?php esc_html_e( 'الأشرطة', 'evelia' ); ?></a>
 				<a href="#evelia-tab-home" class="nav-tab"><?php esc_html_e( 'الصفحة الرئيسية', 'evelia' ); ?></a>
 				<a href="#evelia-tab-faq" class="nav-tab"><?php esc_html_e( 'الأسئلة', 'evelia' ); ?></a>
 				<a href="#evelia-tab-sections" class="nav-tab"><?php esc_html_e( 'إظهار الأقسام', 'evelia' ); ?></a>
@@ -128,7 +129,8 @@ function evelia_render_settings_page() {
 					evelia_settings_field( 'snapchat', __( 'Snapchat', 'evelia' ), 'text', 'eveliaskin' );
 					evelia_settings_field( 'location', __( 'الموقع', 'evelia' ) );
 					evelia_settings_field( 'footer_about', __( 'نبذة التذييل', 'evelia' ), 'textarea' );
-					evelia_settings_field( 'announcement_text', __( 'شريط الإعلان', 'evelia' ) );
+					evelia_settings_field( 'product_display_name', __( 'اسم المنتج المعروض', 'evelia' ), 'text', __( 'EVELIA FACIAL TONER', 'evelia' ) );
+					evelia_settings_field( 'product_short_copy', __( 'وصف قصير آمن للواجهة', 'evelia' ), 'textarea' );
 					?>
 					<tr>
 						<th><?php esc_html_e( 'المنتج الرئيسي', 'evelia' ); ?></th>
@@ -144,6 +146,21 @@ function evelia_render_settings_page() {
 							<p class="description"><?php esc_html_e( 'الاسم والسعر والمخزون والصور من WooCommerce.', 'evelia' ); ?></p>
 						</td>
 					</tr>
+				</table>
+			</div>
+
+			<div id="evelia-tab-marquees" class="evelia-tab">
+				<table class="form-table" role="presentation">
+					<?php
+					evelia_settings_field( 'top_marquee_motion', __( 'حركة الشريط العلوي', 'evelia' ), 'checkbox', __( 'تشغيل الحركة المستمرة (يُوقف تلقائياً عند تقليل الحركة في النظام)', 'evelia' ) );
+					evelia_settings_field( 'top_marquee_speed', __( 'سرعة الشريط العلوي (ثانية للدورة)', 'evelia' ), 'text', __( 'بين 12 و60. الافتراضي 28.', 'evelia' ) );
+					evelia_settings_field( 'top_marquee_separator', __( 'فاصل الشريط العلوي', 'evelia' ) );
+					evelia_settings_field( 'top_marquee', __( 'نصوص الشريط العلوي (سطر لكل عنصر)', 'evelia' ), 'textarea', __( 'الرموز {free_shipping} و {payments} تُستبدل من إعدادات المتجر الفعلية.', 'evelia' ) );
+					evelia_settings_field( 'formula_marquee_motion', __( 'حركة شريط التركيبة', 'evelia' ), 'checkbox', __( 'تشغيل الحركة المستمرة', 'evelia' ) );
+					evelia_settings_field( 'formula_marquee_speed', __( 'سرعة شريط التركيبة (ثانية)', 'evelia' ), 'text', __( 'بين 12 و80. الافتراضي 36.', 'evelia' ) );
+					evelia_settings_field( 'formula_marquee_separator', __( 'فاصل شريط التركيبة', 'evelia' ), 'text', '✿' );
+					evelia_settings_field( 'formula_marquee', __( 'نصوص شريط التركيبة (سطر لكل عنصر)', 'evelia' ), 'textarea' );
+					?>
 				</table>
 			</div>
 
@@ -212,6 +229,7 @@ function evelia_render_settings_page() {
 				<table class="widefat evelia-faq-table">
 					<thead>
 						<tr>
+							<th><?php esc_html_e( 'المجموعة', 'evelia' ); ?></th>
 							<th><?php esc_html_e( 'السؤال', 'evelia' ); ?></th>
 							<th><?php esc_html_e( 'الجواب', 'evelia' ); ?></th>
 							<th></th>
@@ -220,6 +238,7 @@ function evelia_render_settings_page() {
 					<tbody id="evelia-faq-rows">
 						<?php foreach ( $faqs as $i => $faq ) : ?>
 							<tr>
+								<td><input class="widefat" type="text" name="evelia_settings[faqs][<?php echo esc_attr( (string) $i ); ?>][g]" value="<?php echo esc_attr( isset( $faq['g'] ) ? $faq['g'] : '' ); ?>"></td>
 								<td><input class="widefat" type="text" name="evelia_settings[faqs][<?php echo esc_attr( (string) $i ); ?>][q]" value="<?php echo esc_attr( $faq['q'] ); ?>"></td>
 								<td><textarea class="widefat" rows="3" name="evelia_settings[faqs][<?php echo esc_attr( (string) $i ); ?>][a]"><?php echo esc_textarea( $faq['a'] ); ?></textarea></td>
 								<td><button type="button" class="button evelia-faq-remove"><?php esc_html_e( 'حذف', 'evelia' ); ?></button></td>
@@ -234,20 +253,20 @@ function evelia_render_settings_page() {
 				<table class="form-table" role="presentation">
 					<?php
 					$sections = array(
-						'show_announcement' => __( 'شريط الإعلان', 'evelia' ),
-						'show_hero'         => __( 'البطل', 'evelia' ),
-						'show_trust'        => __( 'شريط الثقة', 'evelia' ),
-						'show_featured'     => __( 'المنتج المميز', 'evelia' ),
-						'show_why'          => __( 'لماذا EVELIA', 'evelia' ),
-						'show_benefits'     => __( 'الفوائد', 'evelia' ),
-						'show_story'        => __( 'القصة', 'evelia' ),
-						'show_formula'      => __( 'التركيبة', 'evelia' ),
-						'show_howto'        => __( 'طريقة الاستخدام', 'evelia' ),
-						'show_faq'          => __( 'الأسئلة', 'evelia' ),
-						'show_reviews'      => __( 'التقييمات الحقيقية', 'evelia' ),
-						'show_cta'          => __( 'الدعوة النهائية', 'evelia' ),
-						'show_whatsapp'     => __( 'زر واتساب', 'evelia' ),
-						'show_sticky_cta'   => __( 'شريط الشراء في الجوال', 'evelia' ),
+						'show_hero'             => __( 'البطل', 'evelia' ),
+						'show_trust'            => __( 'شريط الثقة', 'evelia' ),
+						'show_featured'         => __( 'المنتج المميز', 'evelia' ),
+						'show_why'              => __( 'لماذا EVELIA', 'evelia' ),
+						'show_benefits'         => __( 'الفوائد', 'evelia' ),
+						'show_story'            => __( 'القصة', 'evelia' ),
+						'show_formula'          => __( 'التركيبة', 'evelia' ),
+						'show_howto'            => __( 'طريقة الاستخدام', 'evelia' ),
+						'show_faq'              => __( 'الأسئلة', 'evelia' ),
+						'show_reviews'          => __( 'التقييمات الحقيقية', 'evelia' ),
+						'show_commerce_trust'   => __( 'ثقة الشحن والدفع', 'evelia' ),
+						'show_cta'              => __( 'الدعوة النهائية', 'evelia' ),
+						'show_whatsapp'         => __( 'زر واتساب', 'evelia' ),
+						'show_sticky_cta'       => __( 'شريط الشراء في الجوال (الرئيسية والمنتج فقط)', 'evelia' ),
 					);
 					foreach ( $sections as $key => $label ) {
 						evelia_settings_field( $key, $label, 'checkbox', $label );

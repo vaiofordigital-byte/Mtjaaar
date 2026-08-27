@@ -9,6 +9,9 @@ defined( 'ABSPATH' ) || exit;
 if ( ! evelia_section_enabled( 'whatsapp' ) ) {
 	return;
 }
+if ( function_exists( 'evelia_is_compact_checkout' ) && evelia_is_compact_checkout() ) {
+	return;
+}
 
 $url = evelia_whatsapp_url();
 if ( ! $url ) {
