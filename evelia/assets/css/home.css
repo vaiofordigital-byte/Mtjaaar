@@ -1,0 +1,351 @@
+.evelia-hero {
+	display: grid;
+	grid-template-columns: 1fr;
+	background: var(--evelia-paper);
+}
+
+.evelia-hero__media {
+	background: var(--evelia-cream);
+	min-height: 320px;
+}
+
+.evelia-hero__media img {
+	width: 100%;
+	height: 100%;
+	max-height: 78vh;
+	object-fit: cover;
+	object-position: center;
+}
+
+.evelia-hero__copy {
+	padding: 2rem 1.25rem 2.5rem;
+}
+
+.evelia-hero__sub {
+	color: var(--evelia-muted);
+	max-width: 36rem;
+}
+
+.evelia-hero__price {
+	margin: 1.1rem 0 1.4rem;
+	font-size: 1.2rem;
+}
+
+.evelia-trust {
+	border-block: 1px solid var(--evelia-line);
+	background: var(--evelia-ivory);
+}
+
+.evelia-trust__list {
+	width: min(100% - 1.5rem, var(--evelia-max));
+	margin: 0 auto;
+	padding: 1.25rem 0;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1rem;
+	list-style: none;
+}
+
+.evelia-trust__list strong {
+	display: block;
+	font-weight: 600;
+}
+
+.evelia-trust__list span {
+	color: var(--evelia-soft);
+	font-size: 0.85rem;
+}
+
+.evelia-featured {
+	display: grid;
+	gap: 2rem;
+	padding: 3rem 1.25rem;
+	width: min(100%, var(--evelia-max));
+	margin-inline: auto;
+}
+
+.evelia-featured__stage {
+	background: var(--evelia-cream);
+}
+
+.evelia-thumbs {
+	display: flex;
+	gap: 0.5rem;
+	list-style: none;
+	padding: 0.75rem 0 0;
+	margin: 0;
+	overflow-x: auto;
+}
+
+.evelia-thumb {
+	border: 1px solid transparent;
+	padding: 0;
+	background: var(--evelia-cream);
+	cursor: pointer;
+	width: 4.2rem;
+}
+
+.evelia-thumb.is-active {
+	border-color: var(--evelia-ink);
+}
+
+.evelia-featured__excerpt {
+	color: var(--evelia-muted);
+}
+
+.evelia-meta-line {
+	color: var(--evelia-soft);
+	font-size: 0.92rem;
+}
+
+.evelia-purchase .quantity {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid var(--evelia-line);
+	margin-inline-end: 0.6rem;
+	margin-bottom: 0.75rem;
+}
+
+.evelia-purchase .qty {
+	width: 3.2rem;
+	border: 0;
+	text-align: center;
+	background: transparent;
+	font: inherit;
+	padding: 0.55rem 0;
+}
+
+.evelia-qty-btn {
+	width: 2.2rem;
+	height: 2.4rem;
+	border: 0;
+	background: transparent;
+	color: var(--evelia-ink);
+	cursor: pointer;
+	font: inherit;
+}
+
+.evelia-purchase .cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.evelia-purchase .single_add_to_cart_button {
+	background: transparent;
+	color: var(--evelia-ink);
+	border: 1px solid var(--evelia-ink);
+	font: inherit;
+	padding: 0.7rem 1.2rem;
+	cursor: pointer;
+}
+
+.evelia-reassurance {
+	margin-top: 1.25rem;
+	padding: 0;
+	list-style: none;
+	color: var(--evelia-muted);
+	font-size: 0.92rem;
+}
+
+.evelia-reassurance li {
+	padding-block: 0.25rem;
+	padding-inline-start: 0.9rem;
+	position: relative;
+}
+
+.evelia-reassurance li::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 0.7rem;
+	width: 5px;
+	height: 5px;
+	background: var(--evelia-rose);
+	border-radius: 50%;
+}
+
+.evelia-why,
+.evelia-benefits,
+.evelia-formula,
+.evelia-howto,
+.evelia-faq,
+.evelia-reviews,
+.evelia-final-cta {
+	padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.evelia-why {
+	background: var(--evelia-paper);
+}
+
+.evelia-why__grid {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: 1fr;
+	margin-top: 2rem;
+}
+
+.evelia-why__card {
+	padding: 1.4rem 0;
+	border-block-start: 1px solid var(--evelia-line);
+}
+
+.evelia-benefits__list {
+	list-style: none;
+	padding: 0;
+	margin: 2rem 0 0;
+}
+
+.evelia-benefits__list li {
+	display: grid;
+	grid-template-columns: 3.2rem 1fr;
+	gap: 1rem;
+	padding-block: 1.1rem;
+	border-block-end: 1px solid var(--evelia-line);
+}
+
+.evelia-num {
+	color: var(--evelia-rose);
+	font-weight: 500;
+	letter-spacing: 0.08em;
+}
+
+.evelia-story {
+	display: grid;
+	background: var(--evelia-cream);
+}
+
+.evelia-story__copy,
+.evelia-howto__box,
+.evelia-formula__card {
+	padding: 2rem 1.25rem;
+}
+
+.evelia-formula {
+	background:
+		url("../images/pattern.svg") center / 220px repeat,
+		var(--evelia-paper);
+}
+
+.evelia-formula__card {
+	background: rgb(252 250 246 / 0.92);
+	border: 1px solid var(--evelia-line);
+	max-width: 40rem;
+}
+
+.evelia-formula__star {
+	font-size: 1.6rem;
+	font-weight: 600;
+	margin: 0 0 0.5rem;
+}
+
+.evelia-accordion__item {
+	border-block-end: 1px solid var(--evelia-line);
+	padding-block: 0.9rem;
+}
+
+.evelia-accordion summary {
+	cursor: pointer;
+	font-weight: 600;
+	list-style: none;
+}
+
+.evelia-accordion summary::-webkit-details-marker {
+	display: none;
+}
+
+.evelia-accordion__body {
+	color: var(--evelia-muted);
+	padding-top: 0.6rem;
+}
+
+.evelia-reviews__empty,
+.evelia-reviews__summary {
+	color: var(--evelia-muted);
+}
+
+.evelia-reviews__list {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: 1rem;
+}
+
+.evelia-review {
+	border: 1px solid var(--evelia-line);
+	padding: 1.1rem 1.2rem;
+	background: var(--evelia-paper);
+}
+
+.evelia-review__author {
+	margin: 0;
+	font-weight: 600;
+}
+
+.evelia-review__stars {
+	color: var(--evelia-rose);
+	margin: 0.2rem 0;
+}
+
+.evelia-final-cta {
+	text-align: center;
+	background: var(--evelia-ink);
+	color: var(--evelia-paper);
+}
+
+.evelia-final-cta h2,
+.evelia-final-cta .evelia-final-cta__price {
+	color: var(--evelia-paper);
+}
+
+.evelia-final-cta p {
+	color: #d9cfc4;
+	max-width: 36rem;
+	margin-inline: auto;
+}
+
+.evelia-final-cta .evelia-btn--primary {
+	background: var(--evelia-paper);
+	color: var(--evelia-ink);
+	border-color: var(--evelia-paper);
+}
+
+.evelia-oos {
+	color: var(--evelia-danger);
+	font-weight: 600;
+}
+
+@media (min-width: 900px) {
+	.evelia-hero {
+		grid-template-columns: 1.05fr 0.95fr;
+		min-height: 78vh;
+		align-items: stretch;
+	}
+	.evelia-hero__copy {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding-inline: 4rem;
+	}
+	.evelia-trust__list {
+		grid-template-columns: repeat(5, 1fr);
+		text-align: center;
+	}
+	.evelia-featured {
+		grid-template-columns: 1.05fr 0.95fr;
+		align-items: start;
+		padding-block: 5rem;
+	}
+	.evelia-why__grid {
+		grid-template-columns: 1fr 1fr;
+	}
+	.evelia-story {
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+	}
+	.evelia-story__copy {
+		padding: 4rem;
+	}
+}

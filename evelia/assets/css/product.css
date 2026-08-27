@@ -1,0 +1,90 @@
+.evelia-single-product {
+	padding-block: 1.5rem 3rem;
+}
+
+.evelia-single-product__grid {
+	width: min(100% - 1.5rem, var(--evelia-max));
+	margin-inline: auto;
+	display: grid;
+	gap: 2rem;
+}
+
+.woocommerce-breadcrumb {
+	font-size: 0.85rem;
+	color: var(--evelia-soft);
+	margin-bottom: 1.25rem;
+}
+
+.woocommerce-breadcrumb a {
+	text-decoration: none;
+}
+
+.evelia-product-descriptor {
+	color: var(--evelia-rose);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-size: 0.75rem;
+	margin: 0 0 0.5rem;
+}
+
+.woocommerce div.product p.price {
+	font-size: 1.25rem;
+	color: var(--evelia-ink);
+}
+
+.woocommerce div.product form.cart {
+	margin-top: 1rem;
+}
+
+.woocommerce div.product .stock.out-of-stock {
+	color: var(--evelia-danger);
+}
+
+.evelia-sale-badge,
+span.onsale {
+	background: var(--evelia-cream);
+	color: var(--evelia-ink);
+	border: 1px solid var(--evelia-line);
+	padding: 0.2rem 0.55rem;
+	font-size: 0.75rem;
+}
+
+.evelia-product-journey {
+	margin-top: 2rem;
+}
+
+.woocommerce-product-gallery {
+	background: var(--evelia-cream);
+}
+
+.woocommerce-product-gallery__image img {
+	width: 100%;
+	margin-inline: auto;
+}
+
+.woocommerce-tabs {
+	width: min(100% - 1.5rem, var(--evelia-max));
+	margin: 2rem auto;
+}
+
+.woocommerce-Tabs-panel,
+#reviews {
+	background: var(--evelia-paper);
+}
+
+.comment-form textarea,
+.comment-form input[type="text"],
+.comment-form input[type="email"] {
+	width: 100%;
+	border: 1px solid var(--evelia-line);
+	background: var(--evelia-white);
+	padding: 0.6rem 0.75rem;
+	font: inherit;
+}
+
+@media (min-width: 900px) {
+	.evelia-single-product__grid {
+		grid-template-columns: 1.05fr 0.95fr;
+		align-items: start;
+	}
+}

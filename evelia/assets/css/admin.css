@@ -1,0 +1,4 @@
+.evelia-admin .evelia-tab { display: none; }
+.evelia-admin .evelia-tab.is-active { display: block; }
+.evelia-admin-tabs { margin: 1.2rem 0; }
+.evelia-faq-table td { vertical-align: top; }

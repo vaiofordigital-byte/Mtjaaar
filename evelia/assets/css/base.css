@@ -1,0 +1,295 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+body.evelia-theme {
+	margin: 0;
+	font-family: var(--evelia-font);
+	font-size: 1.05rem;
+	line-height: 1.75;
+	color: var(--evelia-ink);
+	background: var(--evelia-ivory);
+	-webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+a {
+	color: inherit;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+}
+
+a:hover {
+	color: var(--evelia-ink);
+}
+
+:focus-visible {
+	outline: 2px solid var(--evelia-rose);
+	outline-offset: 3px;
+}
+
+.screen-reader-text,
+.skip-link {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+}
+
+.skip-link:focus {
+	position: fixed;
+	inset-block-start: 8px;
+	inset-inline-start: 8px;
+	width: auto;
+	height: auto;
+	clip: auto;
+	padding: 0.6rem 1rem;
+	background: var(--evelia-ink);
+	color: var(--evelia-paper);
+	z-index: 10000;
+}
+
+.evelia-container {
+	width: min(100% - 2rem, var(--evelia-max));
+	margin-inline: auto;
+}
+
+.evelia-logo {
+	display: block;
+	width: 100%;
+	max-width: 220px;
+	height: auto;
+	aspect-ratio: 1278 / 872;
+	object-fit: contain;
+	color: var(--evelia-ink);
+}
+
+@media (max-width: 767px) {
+	.evelia-logo {
+		max-width: 145px;
+	}
+}
+
+.evelia-brand {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+	color: var(--evelia-ink);
+}
+
+.evelia-brand--footer .evelia-logo {
+	max-width: 180px;
+}
+
+.evelia-kicker {
+	margin: 0 0 0.75rem;
+	font-size: 0.72rem;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--evelia-rose);
+	font-weight: 500;
+}
+
+.evelia-lead {
+	font-size: 1.15rem;
+	color: var(--evelia-muted);
+	max-width: 38rem;
+}
+
+.evelia-prose p {
+	margin-block: 0.75rem;
+}
+
+.evelia-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.9rem;
+	padding: 0.7rem 1.45rem;
+	border: 1px solid var(--evelia-ink);
+	background: var(--evelia-ink);
+	color: var(--evelia-paper);
+	font: inherit;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	cursor: pointer;
+	border-radius: var(--evelia-radius);
+}
+
+.evelia-btn:hover {
+	background: #2b2521;
+	color: var(--evelia-paper);
+}
+
+.evelia-btn--ghost {
+	background: transparent;
+	color: var(--evelia-ink);
+}
+
+.evelia-btn--ghost:hover {
+	background: var(--evelia-cream);
+	color: var(--evelia-ink);
+}
+
+.evelia-btn--header {
+	background: transparent;
+	color: var(--evelia-ink);
+	min-height: 2.3rem;
+	padding-inline: 1rem;
+	font-size: 0.9rem;
+}
+
+.evelia-btn--primary {
+	background: var(--evelia-ink);
+}
+
+.evelia-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.evelia-icon-btn {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	color: var(--evelia-ink);
+	width: 2.5rem;
+	height: 2.5rem;
+	display: inline-grid;
+	place-items: center;
+	cursor: pointer;
+	position: relative;
+	padding: 0;
+}
+
+.evelia-icon-btn__bars,
+.evelia-icon-btn__bars::before,
+.evelia-icon-btn__bars::after {
+	display: block;
+	width: 18px;
+	height: 1.5px;
+	background: currentColor;
+	position: relative;
+}
+
+.evelia-icon-btn__bars::before,
+.evelia-icon-btn__bars::after {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+}
+
+.evelia-icon-btn__bars::before { inset-block-start: -6px; }
+.evelia-icon-btn__bars::after { inset-block-start: 6px; }
+
+.evelia-price,
+.evelia-hero__price,
+.evelia-final-cta__price,
+.evelia-sticky-cta__price {
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.evelia-price del,
+.evelia-hero__price del,
+.woocommerce-Price-amount del {
+	color: var(--evelia-soft);
+	font-weight: 400;
+	margin-inline-end: 0.4rem;
+}
+
+.evelia-price ins,
+.woocommerce ins {
+	text-decoration: none;
+}
+
+.evelia-text-link {
+	color: var(--evelia-ink);
+}
+
+.evelia-page {
+	padding-block: var(--evelia-space);
+}
+
+.evelia-page-title,
+.evelia-hero__title,
+.evelia-featured__title,
+h1, h2, h3 {
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+	color: var(--evelia-ink);
+}
+
+h1, .evelia-page-title, .evelia-hero__title {
+	font-size: clamp(1.8rem, 4vw, 3.1rem);
+	margin: 0 0 1rem;
+}
+
+h2 {
+	font-size: clamp(1.45rem, 3vw, 2.2rem);
+	margin: 0 0 1rem;
+}
+
+h3 {
+	font-size: 1.1rem;
+	margin: 0 0 0.4rem;
+}
+
+.evelia-media-img {
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+}
+
+.evelia-empty {
+	text-align: center;
+	padding-block: 4rem;
+}
+
+body.has-evelia-sticky-cta {
+	padding-bottom: 5.5rem;
+}
+
+body.has-evelia-whatsapp .sbc-verify-seal {
+	z-index: 40;
+}
+
+.sbc-verify-seal {
+	z-index: 40 !important;
+}
+
+.woocommerce-notices-wrapper,
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+	border-radius: var(--evelia-radius);
+}
+
+.woocommerce-error {
+	border-color: var(--evelia-danger);
+}

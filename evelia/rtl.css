@@ -1,0 +1,5 @@
+/* Logical properties cover RTL. Physical exceptions: WhatsApp (right) vs SBC seal (bottom-left). */
+html[dir="rtl"] .evelia-nav,
+body.rtl .evelia-nav {
+	flex-direction: row;
+}

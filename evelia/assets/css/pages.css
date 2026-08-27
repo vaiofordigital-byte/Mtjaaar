@@ -1,0 +1,36 @@
+.evelia-page-head {
+	margin-bottom: 1.5rem;
+}
+
+.evelia-contact__grid {
+	display: grid;
+	gap: 2rem;
+}
+
+.evelia-contact__list {
+	list-style: none;
+	padding: 0;
+}
+
+.evelia-contact__list a {
+	text-decoration: none;
+}
+
+.evelia-policy .evelia-prose {
+	max-width: 42rem;
+}
+
+.evelia-search-list {
+	list-style: none;
+	padding: 0;
+}
+
+.evelia-article {
+	max-width: 42rem;
+}
+
+@media (min-width: 800px) {
+	.evelia-contact__grid {
+		grid-template-columns: 0.9fr 1.1fr;
+	}
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+  <g stroke="currentColor" stroke-width="0.6" opacity="0.28">
+    <path d="M80 8 L152 80 L80 152 L8 80 Z"/>
+    <path d="M80 32 L128 80 L80 128 L32 80 Z"/>
+    <path d="M80 56 L104 80 L80 104 L56 80 Z"/>
+    <path d="M8 80 H152 M80 8 V152"/>
+    <circle cx="80" cy="80" r="18"/>
+  </g>
+</svg>
